@@ -1,0 +1,46 @@
+[
+    {
+        "NNODES": 1,
+        "MASTER_ADDR": "localhost",
+        "MASTER_PORT": "12253",
+        "GPUS_PER_NODE": 8,
+        "NCCL_SOCKET_IFNAME": "eth0",
+        "CLUSTER_IPS": "localhost"
+    },
+    {
+        "MTYPE": "llama",
+        "NUM_LAYERS": 4,
+        "HIDDEN_SIZE": 3584,
+        "FFN_HIDDEN_SIZE": 2560,
+        "NUM_ATTENTION_HEADS": 28,
+        "SEQ_LENGTH": 4096,
+        "USE_FLASH_ATTENTION": true,
+        "TRANSFORMER_IMPL": "transformer_engine",
+        "VOCAB_SIZE": 32000
+    },
+    {   
+        "TENSOR_MODEL_PARALLEL_SIZE": 1,
+        "PIPELINE_MODEL_PARALLEL_SIZE": 1,
+        "EXPERT_MODEL_PARALLEL_SIZE": 4
+    },
+    {
+        "NUM_EXPERTS":32,
+        "AUX_LOSS":0.001,
+        "CAPACITY":1,
+        "TOP_K":8
+    },
+    {
+        "GLOBAL_BATCH_SIZE":40,
+        "MICRO_BATCH_SIZE": 1,
+        "TRAIN_ITERS": 5,
+        "FP16": true,
+        "DCLLM": false,
+        "USE_DISTRIBUTED_OPTIMIZER": true
+    },
+    {   
+        "CODE":"/jqruan/Megatron-LM-Core-v0.5.0/pretrain_gpt.py",
+        "DATA_PATH":"/jqruan/data/llama-data",
+        "CONFIG":"",
+        "SCHEDULE_CONFIG":"/jqruan/DCLLM/search/config/best_overlap.json"
+    }
+]

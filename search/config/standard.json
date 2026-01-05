@@ -1,0 +1,76 @@
+{
+    "DCBlocks": [
+        [
+            "None",["bda_mlp_bwd"],"None"
+        ],
+        [
+            "None",["unpermute_second_bwd"],"None"
+        ],
+        [
+            "None","None","all2all_unpermute_bwd"
+        ],
+        
+        [
+            "None",["unpermute_first_bwd"],"None"
+        ],
+        
+        [
+            "None",["gemm_group_bwd","permute_second_bwd"],"None"
+        ],
+        [
+            "None","None","all2all_permute_bwd"
+        ],
+        [
+            "None",["permute_first_bwd"],"None"
+        ],
+        [
+            "None",["moe_route_bwd"],"None"
+        ],
+        [
+            "None",["ln_mlp_bwd","bda_attn_bwd"],"None"
+        ],
+        [
+            "None",["gemm_dgrad_attn_l","gemm_wgrad_attn_l","attn_bwd"],"None"
+        ],
+        [
+            "None",["gemm_dgrad_attn_c"],"None"
+        ],
+        [
+            "None",["gemm_wgrad_attn_c"],"None"
+        ],
+       
+        [
+            "None",["ln_attn_bwd"],"None"
+        ],
+        [
+            ["ln_attn"],"None","None"
+        ],
+        [
+            ["gemm_attn_c","fl_attn","gemm_attn_l"],"None","None"
+        ],
+        [
+            ["bda_attn","ln_mlp"],"None","None"
+        ],
+        [
+            ["moe_route_fwd","preprocess"],"None","None"
+        ],
+        [
+            ["permute_first_fwd"],"None","None"
+        ],
+        [
+            "None","None","all2all_permute_fwd"
+        ],
+        [
+            ["permute_second_fwd","gemm_group_fwd","unpermute_first_fwd"],"None","None"
+        ],
+        [
+            "None","None","all2all_unpermute_fwd"
+        ],
+        [
+            ["unpermute_second_fwd"],"None","None"
+        ],
+        [
+            ["bda_mlp"],"None","None"
+        ]
+    ]
+}

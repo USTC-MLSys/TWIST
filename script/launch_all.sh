@@ -1,0 +1,3 @@
+cofrun -f /data/haiqwa/jhe/DCLLM/script/small.json -T /data/haiqwa/jhe/DCLLM/script/dcllm_small.sh -o /data/haiqwa/jhe/DCLLM/script/small_step_dcllm.log
+# cofrun -f /data/haiqwa/jhe/DCLLM/script/medium.json -T /data/haiqwa/jhe/DCLLM/script/dcllm.sh -o /data/haiqwa/jhe/DCLLM/script/medium_step_dcllm.log
+# cofrun -f /data/haiqwa/jhe/DCLLM/script/large.json -T /data/haiqwa/jhe/DCLLM/script/dcllm.sh -o /data/haiqwa/jhe/DCLLM/script/large_step_dcllm.log

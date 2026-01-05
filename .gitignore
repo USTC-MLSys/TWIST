@@ -11,3 +11,8 @@ output/
 llama-data/
 *.json
 op_profile_num.txt
+cof_workspace/
+*.txt
+search/jhe/*.json
+search/jhe2/*.json
+.dcllm_config_tmp

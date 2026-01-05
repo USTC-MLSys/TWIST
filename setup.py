@@ -2,6 +2,7 @@ from setuptools import setup, Extension
 from torch.utils import cpp_extension
 import torch
 import setuptools
+import sys
 import os
 import shutil
 from distutils.cmd import Command
@@ -204,7 +205,6 @@ flash_atten_sources=[
     ]
             
 cpp_and_cu_files+=flash_atten_sources
-# cpp_and_cu_files+=smctrl_sources
 cpp_and_cu_files = [str(file) for file in cpp_and_cu_files]
 
 setup(

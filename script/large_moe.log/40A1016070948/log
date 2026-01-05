@@ -1,0 +1,1924 @@
+[2024-10-16 07:09:52,504] torch.distributed.run: [WARNING] 
+[2024-10-16 07:09:52,504] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,504] torch.distributed.run: [WARNING] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[2024-10-16 07:09:52,504] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,532] torch.distributed.run: [WARNING] 
+[2024-10-16 07:09:52,532] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,532] torch.distributed.run: [WARNING] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[2024-10-16 07:09:52,532] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,529] torch.distributed.run: [WARNING] 
+[2024-10-16 07:09:52,529] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,529] torch.distributed.run: [WARNING] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[2024-10-16 07:09:52,529] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,551] torch.distributed.run: [WARNING] 
+[2024-10-16 07:09:52,551] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,551] torch.distributed.run: [WARNING] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[2024-10-16 07:09:52,551] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,555] torch.distributed.run: [WARNING] 
+[2024-10-16 07:09:52,555] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,555] torch.distributed.run: [WARNING] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[2024-10-16 07:09:52,555] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,549] torch.distributed.run: [WARNING] 
+[2024-10-16 07:09:52,549] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,549] torch.distributed.run: [WARNING] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[2024-10-16 07:09:52,549] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,550] torch.distributed.run: [WARNING] 
+[2024-10-16 07:09:52,550] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,550] torch.distributed.run: [WARNING] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[2024-10-16 07:09:52,550] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,590] torch.distributed.run: [WARNING] 
+[2024-10-16 07:09:52,590] torch.distributed.run: [WARNING] *****************************************
+[2024-10-16 07:09:52,590] torch.distributed.run: [WARNING] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[2024-10-16 07:09:52,590] torch.distributed.run: [WARNING] *****************************************
+using world size: 64, data-parallel size: 16, context-parallel size: 1 tensor-model-parallel size: 1, pipeline-model-parallel size: 4 
+WARNING: overriding default arguments for tokenizer_type:GPT2BPETokenizer                        with tokenizer_type:Llama2Tokenizer
+WARNING: Setting args.overlap_p2p_comm to False since non-interleaved schedule does not support overlapping p2p communication
+accumulate and all-reduce gradients in fp32 for bfloat16 data type.
+using torch.bfloat16 for parameters ...
+------------------------ arguments ------------------------
+  accumulate_allreduce_grads_in_fp32 .............. True
+  adam_beta1 ...................................... 0.9
+  adam_beta2 ...................................... 0.95
+  adam_eps ........................................ 1e-08
+  add_bias_linear ................................. False
+  add_position_embedding .......................... True
+  add_qkv_bias .................................... False
+  adlr_autoresume ................................. False
+  adlr_autoresume_interval ........................ 1000
+  apply_layernorm_1p .............................. False
+  apply_query_key_layer_scaling ................... False
+  apply_residual_connection_post_layernorm ........ False
+  apply_rope_fusion ............................... True
+  async_save ...................................... None
+  async_tensor_model_parallel_allreduce ........... True
+  attention_dropout ............................... 0.1
+  attention_softmax_in_fp32 ....................... False
+  auto_detect_ckpt_format ......................... False
+  barrier_with_L1_time ............................ True
+  bert_binary_head ................................ True
+  bert_embedder_type .............................. megatron
+  bert_load ....................................... None
+  bf16 ............................................ True
+  bias_dropout_fusion ............................. True
+  bias_gelu_fusion ................................ False
+  bias_swiglu_fusion .............................. True
+  biencoder_projection_dim ........................ 0
+  biencoder_shared_query_context_model ............ False
+  block_data_path ................................. None
+  calculate_per_token_loss ........................ False
+  check_for_nan_in_loss_and_grad .................. True
+  check_weight_hash_across_dp_replicas_interval ... None
+  ckpt_assume_constant_structure .................. False
+  ckpt_fully_parallel_load ........................ False
+  ckpt_fully_parallel_save ........................ False
+  ckpt_step ....................................... None
+  classes_fraction ................................ 1.0
+  clip_grad ....................................... 1.0
+  clone_scatter_output_in_embedding ............... True
+  config .......................................... None
+  consumed_train_samples .......................... 0
+  consumed_valid_samples .......................... 0
+  context_parallel_size ........................... 1
+  create_attention_mask_in_dataloader ............. True
+  data_cache_path ................................. /data/haiqwa/jhe/llama/cache
+  data_parallel_random_init ....................... False
+  data_parallel_size .............................. 16
+  data_path ....................................... ['/data/haiqwa/jhe/llama/oscar-en-10k-meg-llama_text_document']
+  data_per_class_fraction ......................... 1.0
+  data_sharding ................................... True
+  dataloader_type ................................. single
+  dcllm ........................................... False
+  ddp_bucket_size ................................. None
+  decoder_num_layers .............................. None
+  decoder_seq_length .............................. None
+  decoupled_lr .................................... None
+  decoupled_min_lr ................................ None
+  delay_grad_reduce ............................... True
+  delay_param_gather .............................. False
+  dino_bottleneck_size ............................ 256
+  dino_freeze_last_layer .......................... 1
+  dino_head_hidden_size ........................... 2048
+  dino_local_crops_number ......................... 10
+  dino_local_img_size ............................. 96
+  dino_norm_last_layer ............................ False
+  dino_teacher_temp ............................... 0.07
+  dino_warmup_teacher_temp ........................ 0.04
+  dino_warmup_teacher_temp_epochs ................. 30
+  disable_straggler_on_startup .................... False
+  dist_ckpt_format ................................ torch_dist
+  distribute_saved_activations .................... False
+  distributed_backend ............................. nccl
+  distributed_timeout_minutes ..................... 2
+  embedding_path .................................. None
+  empty_unused_memory_level ....................... 0
+  enable_one_logger ............................... False
+  encoder_num_layers .............................. 24
+  encoder_seq_length .............................. 3072
+  end_weight_decay ................................ 0.1
+  eod_mask_loss ................................... False
+  eval_interval ................................... 10000
+  eval_iters ...................................... 0
+  evidence_data_path .............................. None
+  exit_duration_in_mins ........................... None
+  exit_interval ................................... None
+  exit_on_missing_checkpoint ...................... False
+  exit_signal_handler ............................. False
+  expert_model_parallel_size ...................... 8
+  ffn_hidden_size ................................. 6400
+  finetune ........................................ False
+  fp16 ............................................ False
+  fp16_lm_cross_entropy ........................... False
+  fp32_residual_connection ........................ False
+  fp8 ............................................. None
+  fp8_amax_compute_algo ........................... most_recent
+  fp8_amax_history_len ............................ 1
+  fp8_interval .................................... 1
+  fp8_margin ...................................... 0
+  fp8_wgrad ....................................... True
+  global_batch_size ............................... 6400
+  gradient_accumulation_fusion .................... True
+  group_query_attention ........................... False
+  head_lr_mult .................................... 1.0
+  hidden_dropout .................................. 0.1
+  hidden_size ..................................... 4096
+  hysteresis ...................................... 2
+  ict_head_size ................................... None
+  ict_load ........................................ None
+  img_h ........................................... 224
+  img_w ........................................... 224
+  indexer_batch_size .............................. 128
+  indexer_log_interval ............................ 1000
+  inference_batch_times_seqlen_threshold .......... 512
+  init_method_std ................................. 0.006
+  init_method_xavier_uniform ...................... False
+  initial_loss_scale .............................. 65536.0
+  iter_per_epoch .................................. 1250
+  kv_channels ..................................... 128
+  lazy_mpu_init ................................... None
+  load ............................................ None
+  local_rank ...................................... None
+  log_batch_size_to_tensorboard ................... False
+  log_interval .................................... 1
+  log_learning_rate_to_tensorboard ................ True
+  log_loss_scale_to_tensorboard ................... True
+  log_memory_to_tensorboard ....................... False
+  log_num_zeros_in_grad ........................... False
+  log_params_norm ................................. False
+  log_progress .................................... False
+  log_straggler ................................... False
+  log_throughput .................................. True
+  log_timers_to_tensorboard ....................... False
+  log_validation_ppl_to_tensorboard ............... False
+  log_world_size_to_tensorboard ................... False
+  loss_scale ...................................... None
+  loss_scale_window ............................... 1000
+  lr .............................................. 0.0
+  lr_decay_iters .................................. 430000
+  lr_decay_samples ................................ None
+  lr_decay_style .................................. cosine
+  lr_warmup_fraction .............................. 0.001
+  lr_warmup_init .................................. 0.0
+  lr_warmup_iters ................................. 0
+  lr_warmup_samples ............................... 0
+  make_vocab_size_divisible_by .................... 128
+  manual_gc ....................................... False
+  manual_gc_eval .................................. True
+  manual_gc_interval .............................. 0
+  mask_factor ..................................... 1.0
+  mask_prob ....................................... 0.15
+  mask_type ....................................... random
+  masked_softmax_fusion ........................... True
+  max_position_embeddings ......................... 3072
+  max_tokens_to_oom ............................... 12000
+  merge_file ...................................... None
+  micro_batch_size ................................ 1
+  min_loss_scale .................................. 1.0
+  min_lr .......................................... 0.0
+  mmap_bin_files .................................. True
+  mock_data ....................................... False
+  moe_aux_loss_coeff .............................. 0.001
+  moe_expert_capacity_factor ...................... 6.0
+  moe_extended_tp ................................. False
+  moe_grouped_gemm ................................ True
+  moe_input_jitter_eps ............................ None
+  moe_layer_recompute ............................. False
+  moe_pad_expert_input_to_capacity ................ False
+  moe_per_layer_logging ........................... False
+  moe_router_load_balancing_type .................. aux_loss
+  moe_router_topk ................................. 2
+  moe_token_dispatcher_type ....................... alltoall
+  moe_token_drop_policy ........................... probs
+  moe_z_loss_coeff ................................ None
+  nccl_communicator_config_path ................... None
+  no_load_optim ................................... None
+  no_load_rng ..................................... None
+  no_persist_layer_norm ........................... False
+  no_save_optim ................................... None
+  no_save_rng ..................................... None
+  norm_epsilon .................................... 1e-05
+  normalization ................................... LayerNorm
+  num_attention_heads ............................. 32
+  num_channels .................................... 3
+  num_classes ..................................... 1000
+  num_dataset_builder_threads ..................... 1
+  num_experts ..................................... 16
+  num_layers ...................................... 24
+  num_layers_per_virtual_pipeline_stage ........... None
+  num_query_groups ................................ 1
+  num_workers ..................................... 2
+  one_logger_entity ............................... hwinf_dcm
+  one_logger_project .............................. e2e-tracking
+  one_logger_run_name ............................. None
+  onnx_safe ....................................... None
+  openai_gelu ..................................... False
+  optimizer ....................................... adam
+  output_bert_embeddings .......................... False
+  overlap_grad_reduce ............................. False
+  overlap_p2p_comm ................................ False
+  overlap_param_gather ............................ False
+  override_opt_param_scheduler .................... False
+  params_dtype .................................... torch.bfloat16
+  patch_dim ....................................... 16
+  perform_initialization .......................... True
+  pipeline_model_parallel_size .................... 4
+  pipeline_model_parallel_split_rank .............. None
+  position_embedding_type ......................... learned_absolute
+  pretrained_checkpoint ........................... None
+  profile ......................................... False
+  profile_ranks ................................... [0]
+  profile_step_end ................................ 12
+  profile_step_start .............................. 10
+  qk_layernorm .................................... False
+  query_in_block_prob ............................. 0.1
+  rampup_batch_size ............................... None
+  rank ............................................ 0
+  recompute_granularity ........................... None
+  recompute_method ................................ None
+  recompute_num_layers ............................ None
+  reset_attention_mask ............................ False
+  reset_position_ids .............................. False
+  retriever_report_topk_accuracies ................ []
+  retriever_score_scaling ......................... False
+  retriever_seq_length ............................ 256
+  retro_add_retriever ............................. False
+  retro_attention_gate ............................ 1
+  retro_cyclic_train_iters ........................ None
+  retro_encoder_attention_dropout ................. 0.1
+  retro_encoder_hidden_dropout .................... 0.1
+  retro_encoder_layers ............................ 2
+  retro_num_neighbors ............................. 2
+  retro_num_retrieved_chunks ...................... 2
+  retro_project_dir ............................... None
+  retro_verify_neighbor_count ..................... True
+  rotary_interleaved .............................. False
+  rotary_percent .................................. 1.0
+  rotary_seq_len_interpolation_factor ............. None
+  sample_rate ..................................... 1.0
+  save ............................................ None
+  save_interval ................................... 10000
+  scatter_gather_tensors_in_pipeline .............. True
+  schedule_config ................................. None
+  seed ............................................ 1234
+  seq_length ...................................... 3072
+  sequence_parallel ............................... False
+  sgd_momentum .................................... 0.9
+  short_seq_prob .................................. 0.1
+  skip_train ...................................... False
+  spec ............................................ None
+  split ........................................... 949,50,1
+  squared_relu .................................... False
+  standalone_embedding_stage ...................... False
+  start_weight_decay .............................. 0.1
+  straggler_ctrlr_port ............................ 65535
+  straggler_minmax_count .......................... 1
+  swiglu .......................................... True
+  swin_backbone_type .............................. tiny
+  tensor_model_parallel_size ...................... 1
+  tensorboard_dir ................................. None
+  tensorboard_log_interval ........................ 1
+  tensorboard_queue_size .......................... 1000
+  test_data_path .................................. None
+  test_mode ....................................... False
+  timing_log_level ................................ 2
+  timing_log_option ............................... minmax
+  titles_data_path ................................ None
+  tokenizer_model ................................. /data/haiqwa/jhe/llama/tokenizer.model
+  tokenizer_type .................................. Llama2Tokenizer
+  tp_comm_bulk_dgrad .............................. True
+  tp_comm_bulk_wgrad .............................. True
+  tp_comm_overlap ................................. False
+  tp_comm_overlap_ag .............................. True
+  tp_comm_overlap_cfg ............................. None
+  tp_comm_overlap_rs .............................. True
+  tp_comm_overlap_rs_dgrad ........................ False
+  tp_comm_split_ag ................................ True
+  tp_comm_split_rs ................................ True
+  train_data_path ................................. None
+  train_iters ..................................... 3
+  train_samples ................................... None
+  transformer_impl ................................ transformer_engine
+  transformer_pipeline_model_parallel_size ........ 4
+  untie_embeddings_and_output_weights ............. False
+  use_checkpoint_args ............................. False
+  use_checkpoint_opt_param_scheduler .............. False
+  use_cpu_initialization .......................... None
+  use_dist_ckpt ................................... False
+  use_distributed_optimizer ....................... True
+  use_flash_attn .................................. True
+  use_mcore_models ................................ True
+  use_one_sent_docs ............................... False
+  use_ring_exchange_p2p ........................... False
+  use_rotary_position_embeddings .................. False
+  use_tp_pp_dp_mapping ............................ False
+  valid_data_path ................................. None
+  variable_seq_lengths ............................ False
+  virtual_pipeline_model_parallel_size ............ None
+  vision_backbone_type ............................ vit
+  vision_pretraining .............................. False
+  vision_pretraining_type ......................... classify
+  vocab_extra_ids ................................. 0
+  vocab_file ...................................... None
+  vocab_size ...................................... 32000
+  wandb_exp_name .................................. 
+  wandb_project ................................... 
+  wandb_save_dir .................................. 
+  weight_decay .................................... 0.1
+  weight_decay_incr_style ......................... constant
+  world_size ...................................... 64
+  yaml_cfg ........................................ None
+-------------------- end of arguments ---------------------
+setting number of micro-batches to constant 400
+> building Llama2Tokenizer tokenizer ...
+ > padded vocab (size: 32000) with 0 dummy tokens (new size: 32000)
+> initializing torch distributed ...
+> initialized tensor model parallel with size 1
+> initialized pipeline model parallel with size 4
+> setting random seeds to 1234 ...
+> compiling dataset index builder ...
+make: Entering directory '/data/haiqwa/jhe/Megatron-LM/megatron/core/datasets'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/data/haiqwa/jhe/Megatron-LM/megatron/core/datasets'
+>>> done with dataset index builder. Compilation time: 0.143 seconds
+> compiling and loading fused kernels ...
+[rank31]: Traceback (most recent call last):
+[rank31]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank31]:     pretrain(
+[rank31]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank31]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank31]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank31]:     _compile_dependencies()
+[rank31]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank31]:     torch.distributed.barrier()
+[rank31]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank31]:     return func(*args, **kwargs)
+[rank31]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank31]:     work = default_pg.barrier(opts=opts)
+[rank31]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank31]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank31]: Last error:
+[rank31]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank30]: Traceback (most recent call last):
+[rank30]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank30]:     pretrain(
+[rank30]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank30]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank30]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank30]:     _compile_dependencies()
+[rank30]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank30]:     torch.distributed.barrier()
+[rank30]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank30]:     return func(*args, **kwargs)
+[rank30]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank30]:     work = default_pg.barrier(opts=opts)
+[rank30]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank30]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank30]: Last error:
+[rank30]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank33]: Traceback (most recent call last):
+[rank33]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank33]:     pretrain(
+[rank33]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank33]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank33]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank33]:     _compile_dependencies()
+[rank33]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank33]:     torch.distributed.barrier()
+[rank33]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank33]:     return func(*args, **kwargs)
+[rank33]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank33]:     work = default_pg.barrier(opts=opts)
+[rank33]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank33]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank33]: Last error:
+[rank33]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank50]: Traceback (most recent call last):
+[rank50]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank50]:     pretrain(
+[rank50]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank50]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank50]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank50]:     _compile_dependencies()
+[rank50]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank50]:     torch.distributed.barrier()
+[rank50]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank50]:     return func(*args, **kwargs)
+[rank50]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank50]:     work = default_pg.barrier(opts=opts)
+[rank50]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank50]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank50]: Last error:
+[rank50]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank38]: Traceback (most recent call last):
+[rank38]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank38]:     pretrain(
+[rank38]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank38]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank38]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank38]:     _compile_dependencies()
+[rank38]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank38]:     torch.distributed.barrier()
+[rank38]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank38]:     return func(*args, **kwargs)
+[rank38]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank38]:     work = default_pg.barrier(opts=opts)
+[rank38]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank38]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank38]: Last error:
+[rank38]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank63]: Traceback (most recent call last):
+[rank63]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank63]:     pretrain(
+[rank63]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank63]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank63]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank63]:     _compile_dependencies()
+[rank63]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank63]:     torch.distributed.barrier()
+[rank63]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank63]:     return func(*args, **kwargs)
+[rank63]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank63]:     work = default_pg.barrier(opts=opts)
+[rank63]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank63]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank63]: Last error:
+[rank63]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank49]: Traceback (most recent call last):
+[rank49]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank49]:     pretrain(
+[rank49]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank49]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank49]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank49]:     _compile_dependencies()
+[rank49]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank49]:     torch.distributed.barrier()
+[rank49]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank49]:     return func(*args, **kwargs)
+[rank49]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank49]:     work = default_pg.barrier(opts=opts)
+[rank49]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank49]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank49]: Last error:
+[rank49]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank36]: Traceback (most recent call last):
+[rank36]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank36]:     pretrain(
+[rank36]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank36]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank36]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank36]:     _compile_dependencies()
+[rank36]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank36]:     torch.distributed.barrier()
+[rank36]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank36]:     return func(*args, **kwargs)
+[rank36]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank36]:     work = default_pg.barrier(opts=opts)
+[rank36]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank36]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank36]: Last error:
+[rank36]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank35]: Traceback (most recent call last):
+[rank35]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank35]:     pretrain(
+[rank35]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank35]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank35]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank35]:     _compile_dependencies()
+[rank35]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank35]:     torch.distributed.barrier()
+[rank35]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank35]:     return func(*args, **kwargs)
+[rank35]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank35]:     work = default_pg.barrier(opts=opts)
+[rank35]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank35]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank35]: Last error:
+[rank35]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank32]: Traceback (most recent call last):
+[rank32]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank32]:     pretrain(
+[rank32]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank32]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank32]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank32]:     _compile_dependencies()
+[rank32]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank32]:     torch.distributed.barrier()
+[rank32]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank32]:     return func(*args, **kwargs)
+[rank32]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank32]:     work = default_pg.barrier(opts=opts)
+[rank32]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank32]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank32]: Last error:
+[rank32]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank34]: Traceback (most recent call last):
+[rank34]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank34]:     pretrain(
+[rank34]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank34]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank34]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank34]:     _compile_dependencies()
+[rank34]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank34]:     torch.distributed.barrier()
+[rank34]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank34]:     return func(*args, **kwargs)
+[rank34]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank34]:     work = default_pg.barrier(opts=opts)
+[rank34]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank34]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank34]: Last error:
+[rank34]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank51]: Traceback (most recent call last):
+[rank51]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank51]:     pretrain(
+[rank51]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank51]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank51]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank51]:     _compile_dependencies()
+[rank51]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank51]:     torch.distributed.barrier()
+[rank51]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank51]:     return func(*args, **kwargs)
+[rank51]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank51]:     work = default_pg.barrier(opts=opts)
+[rank51]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank51]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank51]: Last error:
+[rank51]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank43]: Traceback (most recent call last):
+[rank43]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank43]:     pretrain(
+[rank43]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank43]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank43]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank43]:     _compile_dependencies()
+[rank43]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank43]:     torch.distributed.barrier()
+[rank43]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank43]:     return func(*args, **kwargs)
+[rank43]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank43]:     work = default_pg.barrier(opts=opts)
+[rank43]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank43]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank43]: Last error:
+[rank43]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank44]: Traceback (most recent call last):
+[rank44]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank44]:     pretrain(
+[rank44]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank44]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank44]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank44]:     _compile_dependencies()
+[rank44]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank44]:     torch.distributed.barrier()
+[rank44]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank44]:     return func(*args, **kwargs)
+[rank44]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank44]:     work = default_pg.barrier(opts=opts)
+[rank44]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank44]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank44]: Last error:
+[rank44]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank29]: Traceback (most recent call last):
+[rank29]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank29]:     pretrain(
+[rank29]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank29]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank29]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank29]:     _compile_dependencies()
+[rank29]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank29]:     torch.distributed.barrier()
+[rank29]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank29]:     return func(*args, **kwargs)
+[rank29]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank29]:     work = default_pg.barrier(opts=opts)
+[rank29]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank29]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank29]: Last error:
+[rank29]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank42]: Traceback (most recent call last):
+[rank42]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank42]:     pretrain(
+[rank42]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank42]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank42]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank42]:     _compile_dependencies()
+[rank42]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank42]:     torch.distributed.barrier()
+[rank42]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank42]:     return func(*args, **kwargs)
+[rank42]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank42]:     work = default_pg.barrier(opts=opts)
+[rank42]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank42]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank42]: Last error:
+[rank42]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank10]: Traceback (most recent call last):
+[rank10]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank10]:     pretrain(
+[rank10]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank10]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank10]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank10]:     _compile_dependencies()
+[rank10]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank10]:     torch.distributed.barrier()
+[rank10]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank10]:     return func(*args, **kwargs)
+[rank10]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank10]:     work = default_pg.barrier(opts=opts)
+[rank10]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.23.4
+[rank10]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank10]: Last error:
+[rank10]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank25]: Traceback (most recent call last):
+[rank25]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank25]:     pretrain(
+[rank25]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank25]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank25]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank25]:     _compile_dependencies()
+[rank25]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank25]:     torch.distributed.barrier()
+[rank25]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank25]:     return func(*args, **kwargs)
+[rank25]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank25]:     work = default_pg.barrier(opts=opts)
+[rank25]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank25]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank25]: Last error:
+[rank25]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank55]: Traceback (most recent call last):
+[rank55]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank55]:     pretrain(
+[rank55]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank55]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank55]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank55]:     _compile_dependencies()
+[rank55]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank55]:     torch.distributed.barrier()
+[rank55]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank55]:     return func(*args, **kwargs)
+[rank55]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank55]:     work = default_pg.barrier(opts=opts)
+[rank55]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank55]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank55]: Last error:
+[rank55]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank54]: Traceback (most recent call last):
+[rank54]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank54]:     pretrain(
+[rank54]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank54]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank54]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank54]:     _compile_dependencies()
+[rank54]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank54]:     torch.distributed.barrier()
+[rank54]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank54]:     return func(*args, **kwargs)
+[rank54]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank54]:     work = default_pg.barrier(opts=opts)
+[rank54]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank54]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank54]: Last error:
+[rank54]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank48]: Traceback (most recent call last):
+[rank48]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank48]:     pretrain(
+[rank48]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank48]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank48]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank48]:     _compile_dependencies()
+[rank48]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank48]:     torch.distributed.barrier()
+[rank48]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank48]:     return func(*args, **kwargs)
+[rank48]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank48]:     work = default_pg.barrier(opts=opts)
+[rank48]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank48]: ncclSystemError: System call (e.g. socket, malloc) o[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank0]:     pretrain(
+[rank0]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank0]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank0]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank0]:     _compile_dependencies()
+[rank0]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 159, in _compile_dependencies
+[rank0]:     torch.distributed.barrier()
+[rank0]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank0]:     work = default_pg.barrier(opts=opts)
+[rank0]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank0]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank0]: Last error:
+[rank0]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+r external library call failed or device error. 
+[rank48]: Last error:
+[rank48]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank15]: Traceback (most recent call last):
+[rank15]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank15]:     pretrain(
+[rank15]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank15]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank15]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank15]:     _compile_dependencies()
+[rank15]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank15]:     torch.distributed.barrier()
+[rank15]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank15]:     return func(*args, **kwargs)
+[rank15]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank15]:     work = default_pg.barrier(opts=opts)
+[rank15]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.23.4
+[rank15]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank15]: Last error:
+[rank15]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank12]: Traceback (most recent call last):
+[rank12]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank12]:     pretrain(
+[rank12]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank12]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank12]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank12]:     _compile_dependencies()
+[rank12]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank12]:     torch.distributed.barrier()
+[rank12]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank12]:     return func(*args, **kwargs)
+[rank12]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank12]:     work = default_pg.barrier(opts=opts)
+[rank12]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.23.4
+[rank12]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank12]: Last error:
+[rank12]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank53]: Traceback (most recent call last):
+[rank53]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank53]:     pretrain(
+[rank53]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank53]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank53]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank53]:     _compile_dependencies()
+[rank53]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank53]:     torch.distributed.barrier()
+[rank53]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank53]:     return func(*args, **kwargs)
+[rank53]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank53]:     work = default_pg.barrier(opts=opts)
+[rank53]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank53]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank53]: Last error:
+[rank53]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank40]: Traceback (most recent call last):
+[rank40]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank40]:     pretrain(
+[rank40]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank40]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank40]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank40]:     _compile_dependencies()
+[rank40]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank40]:     torch.distributed.barrier()
+[rank40]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank40]:     return func(*args, **kwargs)
+[rank40]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank40]:     work = default_pg.barrier(opts=opts)
+[rank40]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank40]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank40]: Last error:
+[rank40]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank27]: Traceback (most recent call last):
+[rank27]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank27]:     pretrain(
+[rank27]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank27]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank27]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank27]:     _compile_dependencies()
+[rank27]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank27]:     torch.distributed.barrier()
+[rank27]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank27]:     return func(*args, **kwargs)
+[rank27]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank27]:     work = default_pg.barrier(opts=opts)
+[rank27]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank27]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank27]: Last error:
+[rank27]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank46]: Traceback (most recent call last):
+[rank46]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank46]:     pretrain(
+[rank46]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank46]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank46]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank46]:     _compile_dependencies()
+[rank46]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank46]:     torch.distributed.barrier()
+[rank46]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank46]:     return func(*args, **kwargs)
+[rank46]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank46]:     work = default_pg.barrier(opts=opts)
+[rank46]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank46]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank46]: Last error:
+[rank46]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank61]: Traceback (most recent call last):
+[rank61]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank61]:     pretrain(
+[rank61]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank61]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank61]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank61]:     _compile_dependencies()
+[rank61]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank61]:     torch.distributed.barrier()
+[rank61]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank61]:     return func(*args, **kwargs)
+[rank61]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank61]:     work = default_pg.barrier(opts=opts)
+[rank61]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank61]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank61]: Last error:
+[rank61]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank9]: Traceback (most recent call last):
+[rank9]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank9]:     pretrain(
+[rank9]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank9]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank9]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank9]:     _compile_dependencies()
+[rank9]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank9]:     torch.distributed.barrier()
+[rank9]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank9]:     return func(*args, **kwargs)
+[rank9]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank9]:     work = default_pg.barrier(opts=opts)
+[rank9]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.23.4
+[rank9]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank9]: Last error:
+[rank9]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank60]: Traceback (most recent call last):
+[rank60]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank60]:     pretrain(
+[rank60]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank60]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank60]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank60]:     _compile_dependencies()
+[rank60]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank60]:     torch.distributed.barrier()
+[rank60]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank60]:     return func(*args, **kwargs)
+[rank60]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank60]:     work = default_pg.barrier(opts=opts)
+[rank60]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank60]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank60]: Last error:
+[rank60]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank56]: Traceback (most recent call last):
+[rank56]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank56]:     pretrain(
+[rank56]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank56]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank56]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank56]:     _compile_dependencies()
+[rank56]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank56]:     torch.distributed.barrier()
+[rank56]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank56]:     return func(*args, **kwargs)
+[rank56]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank56]:     work = default_pg.barrier(opts=opts)
+[rank56]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank56]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank56]: Last error:
+[rank56]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank58]: Traceback (most recent call last):
+[rank58]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank58]:     pretrain(
+[rank58]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank58]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank58]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank58]:     _compile_dependencies()
+[rank58]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank58]:     torch.distributed.barrier()
+[rank58]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank58]:     return func(*args, **kwargs)
+[rank58]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank58]:     work = default_pg.barrier(opts=opts)
+[rank58]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank58]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank58]: Last error:
+[rank58]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank11]: Traceback (most recent call last):
+[rank11]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank11]:     pretrain(
+[rank11]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank11]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank11]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank11]:     _compile_dependencies()
+[rank11]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank11]:     torch.distributed.barrier()
+[rank11]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank11]:     return func(*args, **kwargs)
+[rank11]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank11]:     work = default_pg.barrier(opts=opts)
+[rank11]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.23.4
+[rank11]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank11]: Last error:
+[rank11]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank59]: Traceback (most recent call last):
+[rank59]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank59]:     pretrain(
+[rank59]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank59]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank59]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank59]:     _compile_dependencies()
+[rank59]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank59]:     torch.distributed.barrier()
+[rank59]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank59]:     return func(*args, **kwargs)
+[rank59]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank59]:     work = default_pg.barrier(opts=opts)
+[rank59]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank59]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank59]: Last error:
+[rank59]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank62]: Traceback (most recent call last):
+[rank62]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank62]:     pretrain(
+[rank62]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank62]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank62]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank62]:     _compile_dependencies()
+[rank62]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank62]:     torch.distributed.barrier()
+[rank62]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank62]:     return func(*args, **kwargs)
+[rank62]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank62]:     work = default_pg.barrier(opts=opts)
+[rank62]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank62]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank62]: Last error:
+[rank62]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank22]: Traceback (most recent call last):
+[rank22]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank22]:     pretrain(
+[rank22]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank22]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank22]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank22]:     _compile_dependencies()
+[rank22]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank22]:     torch.distributed.barrier()
+[rank22]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank22]:     return func(*args, **kwargs)
+[rank22]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank22]:     work = default_pg.barrier(opts=opts)
+[rank22]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank22]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank22]: Last error:
+[rank22]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank14]: Traceback (most recent call last):
+[rank14]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank14]:     pretrain(
+[rank14]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank14]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank14]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank14]:     _compile_dependencies()
+[rank14]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank14]:     torch.distributed.barrier()
+[rank14]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank14]:     return func(*args, **kwargs)
+[rank14]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank14]:     work = default_pg.barrier(opts=opts)
+[rank14]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.23.4
+[rank14]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank14]: Last error:
+[rank14]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank57]: Traceback (most recent call last):
+[rank57]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank57]:     pretrain(
+[rank57]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank57]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank57]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank57]:     _compile_dependencies()
+[rank57]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank57]:     torch.distributed.barrier()
+[rank57]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank57]:     return func(*args, **kwargs)
+[rank57]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank57]:     work = default_pg.barrier(opts=opts)
+[rank57]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank57]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank57]: Last error:
+[rank57]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank26]: Traceback (most recent call last):
+[rank26]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank26]:     pretrain(
+[rank26]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank26]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank26]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank26]:     _compile_dependencies()
+[rank26]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank26]:     torch.distributed.barrier()
+[rank26]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank26]:     return func(*args, **kwargs)
+[rank26]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank26]:     work = default_pg.barrier(opts=opts)
+[rank26]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank26]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank26]: Last error:
+[rank26]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank28]: Traceback (most recent call last):
+[rank28]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank28]:     pretrain(
+[rank28]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank28]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank28]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank28]:     _compile_dependencies()
+[rank28]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank28]:     torch.distributed.barrier()
+[rank28]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank28]:     return func(*args, **kwargs)
+[rank28]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank28]:     work = default_pg.barrier(opts=opts)
+[rank28]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank28]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank28]: Last error:
+[rank28]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank13]: Traceback (most recent call last):
+[rank13]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank13]:     pretrain(
+[rank13]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank13]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank13]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank13]:     _compile_dependencies()
+[rank13]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank13]:     torch.distributed.barrier()
+[rank13]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank13]:     return func(*args, **kwargs)
+[rank13]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank13]:     work = default_pg.barrier(opts=opts)
+[rank13]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.23.4
+[rank13]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank13]: Last error:
+[rank13]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank4]:     pretrain(
+[rank4]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank4]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank4]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank4]:     _compile_dependencies()
+[rank4]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank4]:     torch.distributed.barrier()
+[rank4]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank4]:     return func(*args, **kwargs)
+[rank4]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank4]:     work = default_pg.barrier(opts=opts)
+[rank4]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank4]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank4]: Last error:
+[rank4]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank21]: Traceback (most recent call last):
+[rank21]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank21]:     pretrain(
+[rank21]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank21]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank21]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank21]:     _compile_dependencies()
+[rank21]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank21]:     torch.distributed.barrier()
+[rank21]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank21]:     return func(*args, **kwargs)
+[rank21]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank21]:     work = default_pg.barrier(opts=opts)
+[rank21]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank21]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank21]: Last error:
+[rank21]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank16]: Traceback (most recent call last):
+[rank16]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank16]:     pretrain(
+[rank16]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank16]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank16]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank16]:     _compile_dependencies()
+[rank16]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank16]:     torch.distributed.barrier()
+[rank16]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank16]:     return func(*args, **kwargs)
+[rank16]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank16]:     work = default_pg.barrier(opts=opts)
+[rank16]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank16]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank16]: Last error:
+[rank16]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank47]: Traceback (most recent call last):
+[rank47]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank47]:     pretrain(
+[rank47]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank47]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank47]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank47]:     _compile_dependencies()
+[rank47]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank47]:     torch.distributed.barrier()
+[rank47]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank47]:     return func(*args, **kwargs)
+[rank47]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank47]:     work = default_pg.barrier(opts=opts)
+[rank47]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank47]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank47]: Last error:
+[rank47]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank3]:     pretrain(
+[rank3]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank3]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank3]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank3]:     _compile_dependencies()
+[rank3]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank3]:     torch.distributed.barrier()
+[rank3]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank3]:     return func(*args, **kwargs)
+[rank3]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank3]:     work = default_pg.barrier(opts=opts)
+[rank3]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank3]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank3]: Last error:
+[rank3]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank17]: Traceback (most recent call last):
+[rank17]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank17]:     pretrain(
+[rank17]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank17]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank17]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank17]:     _compile_dependencies()
+[rank17]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank17]:     torch.distributed.barrier()
+[rank17]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank17]:     return func(*args, **kwargs)
+[rank17]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank17]:     work = default_pg.barrier(opts=opts)
+[rank17]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank17]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank17]: Last error:
+[rank17]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank23]: Traceback (most recent call last):
+[rank23]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank23]:     pretrain(
+[rank23]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank23]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank23]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank23]:     _compile_dependencies()
+[rank23]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank23]:     torch.distributed.barrier()
+[rank23]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank23]:     return func(*args, **kwargs)
+[rank23]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank23]:     work = default_pg.barrier(opts=opts)
+[rank23]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank23]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank23]: Last error:
+[rank23]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank19]: Traceback (most recent call last):
+[rank19]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank19]:     pretrain(
+[rank19]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank19]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank19]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank19]:     _compile_dependencies()
+[rank19]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank19]:     torch.distributed.barrier()
+[rank19]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank19]:     return func(*args, **kwargs)
+[rank19]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank19]:     work = default_pg.barrier(opts=opts)
+[rank19]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank19]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank19]: Last error:
+[rank19]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank20]: Traceback (most recent call last):
+[rank20]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank20]:     pretrain(
+[rank20]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank20]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank20]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank20]:     _compile_dependencies()
+[rank20]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank20]:     torch.distributed.barrier()
+[rank20]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank20]:     return func(*args, **kwargs)
+[rank20]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank20]:     work = default_pg.barrier(opts=opts)
+[rank20]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank20]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank20]: Last error:
+[rank20]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank18]: Traceback (most recent call last):
+[rank18]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank18]:     pretrain(
+[rank18]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank18]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank18]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank18]:     _compile_dependencies()
+[rank18]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank18]:     torch.distributed.barrier()
+[rank18]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank18]:     return func(*args, **kwargs)
+[rank18]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank18]:     work = default_pg.barrier(opts=opts)
+[rank18]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank18]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank18]: Last error:
+[rank18]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank7]:     pretrain(
+[rank7]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank7]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank7]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank7]:     _compile_dependencies()
+[rank7]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank7]:     torch.distributed.barrier()
+[rank7]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank7]:     return func(*args, **kwargs)
+[rank7]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank7]:     work = default_pg.barrier(opts=opts)
+[rank7]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank7]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank7]: Last error:
+[rank7]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank2]:     pretrain(
+[rank2]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank2]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank2]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank2]:     _compile_dependencies()
+[rank2]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank2]:     torch.distributed.barrier()
+[rank2]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank2]:     return func(*args, **kwargs)
+[rank2]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank2]:     work = default_pg.barrier(opts=opts)
+[rank2]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank2]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank2]: Last error:
+[rank2]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank5]:     pretrain(
+[rank5]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank5]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank5]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank5]:     _compile_dependencies()
+[rank5]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank5]:     torch.distributed.barrier()
+[rank5]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank5]:     return func(*args, **kwargs)
+[rank5]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank5]:     work = default_pg.barrier(opts=opts)
+[rank5]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank5]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank5]: Last error:
+[rank5]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank6]:     pretrain(
+[rank6]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank6]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank6]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank6]:     _compile_dependencies()
+[rank6]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank6]:     torch.distributed.barrier()
+[rank6]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank6]:     return func(*args, **kwargs)
+[rank6]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank6]:     work = default_pg.barrier(opts=opts)
+[rank6]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank6]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank6]: Last error:
+[rank6]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py", line 281, in <module>
+[rank1]:     pretrain(
+[rank1]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/training.py", line 190, in pretrain
+[rank1]:     initialize_megatron(extra_args_provider=extra_args_provider,
+[rank1]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 94, in initialize_megatron
+[rank1]:     _compile_dependencies()
+[rank1]:   File "/data/haiqwa/jhe/Megatron-LM/megatron/training/initialize.py", line 161, in _compile_dependencies
+[rank1]:     torch.distributed.barrier()
+[rank1]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py", line 75, in wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:   File "/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py", line 3592, in barrier
+[rank1]:     work = default_pg.barrier(opts=opts)
+[rank1]: torch.distributed.DistBackendError: NCCL error in: /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2006, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.20.5
+[rank1]: ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+[rank1]: Last error:
+[rank1]: socketStartConnect: Connect to 172.20.15.2<59787> failed : Software caused connection abort
+[2024-10-16 07:10:17,664] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 744833 closing signal SIGTERM
+[2024-10-16 07:10:17,662] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 96204 closing signal SIGTERM
+[2024-10-16 07:10:17,682] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 917417) of binary: /usr/bin/python
+[2024-10-16 07:10:17,669] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 2140642 closing signal SIGTERM
+[2024-10-16 07:10:17,670] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 2811881) of binary: /usr/bin/python
+[2024-10-16 07:10:17,689] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 725715 closing signal SIGTERM
+[2024-10-16 07:10:17,690] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 3256237) of binary: /usr/bin/python
+[2024-10-16 07:10:17,677] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 1444120 closing signal SIGTERM
+[2024-10-16 07:10:17,672] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 2140644 closing signal SIGTERM
+[2024-10-16 07:10:17,693] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 725719 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 834, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 825, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 137, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 271, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2024-10-16_07:10:17
+  host      : 749894c5ba06
+  rank      : 57 (local_rank: 1)
+  exitcode  : 1 (pid: 917418)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2024-10-16_07:10:17
+  host      : 749894c5ba06
+  rank      : 58 (local_rank: 2)
+  exitcode  : 1 (pid: 917419)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2024-10-16_07:10:17
+  host      : 749894c5ba06
+  rank      : 59 (local_rank: 3)
+  exitcode  : 1 (pid: 917420)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2024-10-16_07:10:17
+  host      : 749894c5ba06
+  rank      : 60 (local_rank: 4)
+  exitcode  : 1 (pid: 917421)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2024-10-16_07:10:17
+  host      : 749894c5ba06
+  rank      : 61 (local_rank: 5)
+  exitcode  : 1 (pid: 917422)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2024-10-16_07:10:17
+  host      : 749894c5ba06
+  rank      : 62 (local_rank: 6)
+  exitcode  : 1 (pid: 917423)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2024-10-16_07:10:17
+  host      : 749894c5ba06
+  rank      : 63 (local_rank: 7)
+  exitcode  : 1 (pid: 917424)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2024-10-16_07:10:17
+  host      : 749894c5ba06
+  rank      : 56 (local_rank: 0)
+  exitcode  : 1 (pid: 917417)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 834, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 825, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 137, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 271, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2024-10-16_07:10:17
+  host      : localhost
+  rank      : 17 (local_rank: 1)
+  exitcode  : 1 (pid: 3256238)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2024-10-16_07:10:17
+  host      : localhost
+  rank      : 18 (local_rank: 2)
+  exitcode  : 1 (pid: 3256239)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2024-10-16_07:10:17
+  host      : localhost
+  rank      : 19 (local_rank: 3)
+  exitcode  : 1 (pid: 3256240)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2024-10-16_07:10:17
+  host      : localhost
+  rank      : 20 (local_rank: 4)
+  exitcode  : 1 (pid: 3256241)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2024-10-16_07:10:17
+  host      : localhost
+  rank      : 21 (local_rank: 5)
+  exitcode  : 1 (pid: 3256242)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2024-10-16_07:10:17
+  host      : localhost
+  rank      : 22 (local_rank: 6)
+  exitcode  : 1 (pid: 3256243)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2024-10-16_07:10:17
+  host      : localhost
+  rank      : 23 (local_rank: 7)
+  exitcode  : 1 (pid: 3256244)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2024-10-16_07:10:17
+  host      : localhost
+  rank      : 16 (local_rank: 0)
+  exitcode  : 1 (pid: 3256237)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+[2024-10-16 07:10:17,930] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 1 (pid: 96205) of binary: /usr/bin/python
+[2024-10-16 07:10:17,945] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 1 (pid: 1444121) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 834, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 825, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 137, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 271, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2024-10-16_07:10:17
+  host      : b599e5d608c7
+  rank      : 26 (local_rank: 2)
+  exitcode  : 1 (pid: 96206)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2024-10-16_07:10:17
+  host      : b599e5d608c7
+  rank      : 27 (local_rank: 3)
+  exitcode  : 1 (pid: 96207)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2024-10-16_07:10:17
+  host      : b599e5d608c7
+  rank      : 28 (local_rank: 4)
+  exitcode  : 1 (pid: 96208)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2024-10-16_07:10:17
+  host      : b599e5d608c7
+  rank      : 29 (local_rank: 5)
+  exitcode  : 1 (pid: 96209)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2024-10-16_07:10:17
+  host      : b599e5d608c7
+  rank      : 30 (local_rank: 6)
+  exitcode  : 1 (pid: 96210)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2024-10-16_07:10:17
+  host      : b599e5d608c7
+  rank      : 31 (local_rank: 7)
+  exitcode  : 1 (pid: 96211)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2024-10-16_07:10:17
+  host      : b599e5d608c7
+  rank      : 25 (local_rank: 1)
+  exitcode  : 1 (pid: 96205)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 834, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 825, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 137, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 271, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2024-10-16_07:10:17
+  host      : 9c1b3ec35db2
+  rank      : 10 (local_rank: 2)
+  exitcode  : 1 (pid: 1444122)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2024-10-16_07:10:17
+  host      : 9c1b3ec35db2
+  rank      : 11 (local_rank: 3)
+  exitcode  : 1 (pid: 1444123)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2024-10-16_07:10:17
+  host      : 9c1b3ec35db2
+  rank      : 12 (local_rank: 4)
+  exitcode  : 1 (pid: 1444124)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2024-10-16_07:10:17
+  host      : 9c1b3ec35db2
+  rank      : 13 (local_rank: 5)
+  exitcode  : 1 (pid: 1444125)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2024-10-16_07:10:17
+  host      : 9c1b3ec35db2
+  rank      : 14 (local_rank: 6)
+  exitcode  : 1 (pid: 1444126)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2024-10-16_07:10:17
+  host      : 9c1b3ec35db2
+  rank      : 15 (local_rank: 7)
+  exitcode  : 1 (pid: 1444127)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2024-10-16_07:10:17
+  host      : 9c1b3ec35db2
+  rank      : 9 (local_rank: 1)
+  exitcode  : 1 (pid: 1444121)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 834, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 825, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 137, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 271, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-15-2
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 2811882)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-15-2
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 2811883)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-15-2
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 2811884)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-15-2
+  rank      : 4 (local_rank: 4)
+  exitcode  : 1 (pid: 2811885)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-15-2
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 2811886)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-15-2
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 2811887)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-15-2
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 2811888)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-15-2
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 2811881)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+[2024-10-16 07:10:17,991] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 2140637) of binary: /usr/bin/python
+[2024-10-16 07:10:18,010] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 725714) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 834, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 825, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 137, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 271, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2024-10-16_07:10:17
+  host      : e7ddb57eff17
+  rank      : 42 (local_rank: 2)
+  exitcode  : 1 (pid: 725716)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2024-10-16_07:10:17
+  host      : e7ddb57eff17
+  rank      : 43 (local_rank: 3)
+  exitcode  : 1 (pid: 725717)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2024-10-16_07:10:17
+  host      : e7ddb57eff17
+  rank      : 44 (local_rank: 4)
+  exitcode  : 1 (pid: 725718)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2024-10-16_07:10:17
+  host      : e7ddb57eff17
+  rank      : 46 (local_rank: 6)
+  exitcode  : 1 (pid: 725720)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2024-10-16_07:10:17
+  host      : e7ddb57eff17
+  rank      : 47 (local_rank: 7)
+  exitcode  : 1 (pid: 725721)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2024-10-16_07:10:17
+  host      : e7ddb57eff17
+  rank      : 40 (local_rank: 0)
+  exitcode  : 1 (pid: 725714)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 834, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 825, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 137, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 271, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-9-2
+  rank      : 33 (local_rank: 1)
+  exitcode  : 1 (pid: 2140638)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-9-2
+  rank      : 34 (local_rank: 2)
+  exitcode  : 1 (pid: 2140639)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-9-2
+  rank      : 35 (local_rank: 3)
+  exitcode  : 1 (pid: 2140640)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-9-2
+  rank      : 36 (local_rank: 4)
+  exitcode  : 1 (pid: 2140641)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-9-2
+  rank      : 38 (local_rank: 6)
+  exitcode  : 1 (pid: 2140643)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2024-10-16_07:10:17
+  host      : a40-172-20-9-2
+  rank      : 32 (local_rank: 0)
+  exitcode  : 1 (pid: 2140637)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+[2024-10-16 07:10:18,834] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 744829) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 834, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 825, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 137, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 271, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/haiqwa/jhe/Megatron-LM/pretrain_gpt.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2024-10-16_07:10:17
+  host      : dacc103ae646
+  rank      : 49 (local_rank: 1)
+  exitcode  : 1 (pid: 744830)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2024-10-16_07:10:17
+  host      : dacc103ae646
+  rank      : 50 (local_rank: 2)
+  exitcode  : 1 (pid: 744831)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2024-10-16_07:10:17
+  host      : dacc103ae646
+  rank      : 51 (local_rank: 3)
+  exitcode  : 1 (pid: 744832)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2024-10-16_07:10:17
+  host      : dacc103ae646
+  rank      : 53 (local_rank: 5)
+  exitcode  : 1 (pid: 744834)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2024-10-16_07:10:17
+  host      : dacc103ae646
+  rank      : 54 (local_rank: 6)
+  exitcode  : 1 (pid: 744835)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2024-10-16_07:10:17
+  host      : dacc103ae646
+  rank      : 55 (local_rank: 7)
+  exitcode  : 1 (pid: 744836)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2024-10-16_07:10:17
+  host      : dacc103ae646
+  rank      : 48 (local_rank: 0)
+  exitcode  : 1 (pid: 744829)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[53046,1],7]
+  Exit code:    1
+--------------------------------------------------------------------------
