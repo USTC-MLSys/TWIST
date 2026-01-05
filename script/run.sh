@@ -12,9 +12,14 @@ _NCCL_SOCKET_IFNAME=eth0
 _TENSOR_MODEL_PARALLEL_SIZE=8
 _CONTEXT_PARALLEL_SIZE=1
 _PIPELINE_MODEL_PARALLEL_SIZE=1
+_EXPERT_MODEL_PARALLEL_SIZE=1
+_NUM_EXPERTS=8
+_TOP_K=2
+_CAPACITY=1
+_AUX_LOSS=0.01
 
-_CODE=../3rdparty/Megatron-LM/pretrain_gpt.py # [The Path of Your Pretraining Code]
-_DATA_PATH=../data/llama-data # [The Path of Your Dataset]
+_CODE=../3rdparty/Megatron-LM/pretrain_gpt.py 
+_DATA_PATH=../data/llama-data 
 
 _DHELLAM=true
 _SCHEDULE_CONFIG=../search/config/best.json
@@ -32,16 +37,15 @@ _MICRO_BATCH_SIZE=4
 _TRAIN_ITERS=2
 
 _NODE_RANK=0
-# export CUDA_VISIBLE_DEVICES=7
+
 export NCCL_SOCKET_IFNAME=${_NCCL_SOCKET_IFNAME}
 export CUDA_DEVICE_MAX_CONNECTIONS=1
 export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
 export TORCH_NCCL_ASYNC_ERROR_HANDLING=1
 export NVTE_FUSED_ATTN=0
 export TORCH_NCCL_AVOID_RECORD_STREAMS=1
-# export NCCL_NTHREADS=256
-# export NCCL_MAX_NCHANNELS=2
 export GLOO_SOCKET_IFNAME=${_NCCL_SOCKET_IFNAME}
+
 /sbin/ldconfig
 GPUS_PER_NODE=$_GPUS_PER_NODE
 MASTER_ADDR=$_MASTER_ADDR
@@ -63,9 +67,9 @@ GPT_MODEL_ARGS=(
 
 if [ "$_MTYPE" = "gpt" ]; then
     # GPT-datasets
-    VOCAB_FILE=$DATASET_PATH/gpt2-vocab.json #<Specify path to file>/gpt2-vocab.json
-    MERGE_FILE=$DATASET_PATH/gpt2-merges.txt #<Specify path to file>/gpt2-merges.txt
-    DATA_PATH=$DATASET_PATH/my-gpt2_text_document #<Specify path and file prefix>_text_document
+    VOCAB_FILE=$DATASET_PATH/gpt2-vocab.json 
+    MERGE_FILE=$DATASET_PATH/gpt2-merges.txt 
+    DATA_PATH=$DATASET_PATH/my-gpt2_text_document 
     DATA_ARGS=(
         --data-path $DATA_PATH 
         --vocab-file $VOCAB_FILE 
@@ -75,7 +79,7 @@ if [ "$_MTYPE" = "gpt" ]; then
     )
 elif [ "$_MTYPE" = "llama" ]; then
     # Llama-datasets
-    DATA_PATH=$DATASET_PATH/oscar-en-10k-meg-llama_text_document #<Specify path and file prefix>_text_document
+    DATA_PATH=$DATASET_PATH/oscar-en-10k-meg-llama_text_document 
     TOKENIZER_PATH=${DATASET_PATH}/tokenizer.model
     DATA_CACHE_PATH=${DATASET_PATH}/cache
     DATA_ARGS=(
@@ -103,8 +107,6 @@ DISTRIBUTED_ARGS=(
     --node_rank $NODE_RANK
 )
 
-
-
 TRAINING_ARGS=(
     --global-batch-size $_GLOBAL_BATCH_SIZE
     --micro-batch-size $_MICRO_BATCH_SIZE
@@ -128,6 +130,16 @@ TRAINING_ARGS=(
     --use-flash-attn
 )
 
+if [ "$_EXPERT_MODEL_PARALLEL_SIZE" -gt 1 ]; then
+    TRAINING_ARGS+=(--moe-grouped-gemm
+                    --expert-model-parallel-size $_EXPERT_MODEL_PARALLEL_SIZE
+                    --num-experts $_NUM_EXPERTS
+                    --moe-aux-loss-coeff $_AUX_LOSS
+                    --moe-expert-capacity-factor $_CAPACITY
+                    --moe-router-topk $_TOP_K
+    )
+fi
+
 MODEL_PARALLEL_ARGS=(
 	--tensor-model-parallel-size $_TENSOR_MODEL_PARALLEL_SIZE
     --context-parallel-size $_CONTEXT_PARALLEL_SIZE
@@ -146,12 +158,14 @@ EVAL_AND_LOGGING_ARGS=(
     --eval-interval 10000
     --eval-iters 0
 )
+
 if [ "$_DHELLAM" = "true" ]; then
     TRAINING_ARGS+=(
         --dhellam
         --schedule-config $_SCHEDULE_CONFIG
         )  # add dhellam
 fi
+
 torchrun ${DISTRIBUTED_ARGS[@]} $_CODE \
     ${GPT_MODEL_ARGS[@]} \
     ${TRAINING_ARGS[@]} \

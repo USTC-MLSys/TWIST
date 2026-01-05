@@ -5,7 +5,7 @@
 
 
 # DHeLlam Overview
-`DHeLlam` enables double-strands scheduling to accelerate distributed large language model(LLM) training. You can leverage `DHeLlam` across various mainstream parallelism methods in distributed LLM training, including data parallelism, pipeline parallelism, tensor parallelism, sequence parallelism, context parallelism, and expert parallelism. Specifically, in scenarios utilizing intra-layer parallelism (including tensor, sequence, context, and expert parallelism), `DHeLlam` effectively improves overall training throughput by hiding the communication overhead introduced by these parallelisms.
+`DHeLlam` enables double-strands scheduling to accelerate distributed large language model(LLM) training. You can leverage `DHeLlam` across various mainstream parallelism methods in distributed LLM training, including data parallelism, pipeline parallelism, tensor parallelism, sequence parallelism, context parallelism, and expert parallelism. Specifically, in scenarios utilizing intra-layer parallelism (including tensor, sequence, context, and expert parallelism), `DHeLlam` effectively improves overall training throughput by hiding the communication overhead introduced by these parallelisms. **This branch is specifically for Expert Parallelism training of Mixture of Experts models.**
 
 
 The code of `DHeLlam` mainly includes 4 submodules:
@@ -107,12 +107,25 @@ To reduce compilation time, you can can set the environment variable `MAX_JOBS`,
 ```sh
 MAX_JOBS=32 python setup.py install
 ```
+
+### Other Dependencies
+```sh
+# install grouped_gemm for MoE
+cd 3rdparty/grouped_gemm
+python setup.py install
+# install misc libraries
+pip install sentencepiece
+pip install cofutils
+# AD-Hoc fix
+mkdir /tmp/coflog
+```
+
 ### Megatron
 We develop `DHeLlam` atop `Megatron-LM-Corev0.5.0`. All modifications are collected in **megatron.patch** and you can apply it directly by *git apply*.
 ```sh
 cd 3rdparty/Megatron-LM
 git checkout -b dhellam
-git apply --whitespace=nowarn ../../megatron.patch
+git apply --whitespace=nowarn ../../megatron_moe.patch
 ```
 
 # Usage: 1-click demo!
