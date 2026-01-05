@@ -4,4 +4,6 @@
 [submodule "3rdparty/flash-attention"]
 	path = 3rdparty/flash-attention
 	url = https://github.com/Dao-AILab/flash-attention.git
-
+[submodule "3rdparty/grouped_gemm"]
+	path = 3rdparty/grouped_gemm
+	url = https://github.com/fanshiqing/grouped_gemm.git
