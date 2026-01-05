@@ -7,3 +7,6 @@
 [submodule "3rdparty/grouped_gemm"]
 	path = 3rdparty/grouped_gemm
 	url = https://github.com/fanshiqing/grouped_gemm.git
+[submodule "3rdparty/Megatron-LM"]
+	path = 3rdparty/Megatron-LM
+	url = https://github.com/NVIDIA/Megatron-LM.git
