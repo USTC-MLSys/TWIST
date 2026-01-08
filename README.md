@@ -135,6 +135,8 @@ We provide an Llama3.1-70B model with 8 layers as a demo, to quickly present the
 ```sh
 cd script
 bash run.sh
+# run qwen model with GQA
+bash run_qwen.sh
 ```
 
 In the first step, `DHeLlam` searches a nearly optimal strategy for operators pairing through profiling and dynamic programming, which would take nearly 5 minutes. Next, the model is partitioned across 8 devices through tensor parallelism and sequence parallelism. If you do not have enough devices or gpu memory budget, please try to modify the related parameters in the script by yourself. Then, the runtime engine of `DHeLlam` takes the strategy and interleaves the fwd pass and bwd pass from different micro-batches. 

@@ -109,6 +109,7 @@ class DCFunc:
     @staticmethod
     def gemm_attn_column(config, data, stream):
         input, attn_column_weight = data
+        # print(f"[jqruan] rank {torch.distributed.get_rank()} size of input and attn_column_weight: ", input.size(), attn_column_weight.size())
         output,_ = gemm_fwd(config,input,attn_column_weight,None,"TN",False,0,True,stream)
         return output
     @staticmethod
@@ -129,21 +130,40 @@ class DCFunc:
         output,_ = gemm_fwd(config,input,mlp_linear_weight,None,"TN",False,0,True,stream)
         return output, input
     @staticmethod
-    def attn(config, data, stream):
+    def attn(config, data, stream): #todo [jqruan] modify attn to support GQA
         qkv, cu_seqlens_q, cu_seqlens_kv = data
-        new_tensor_shape = qkv.size()[:-1] + (
-            config.num_attention_heads//config.tensor_model_parallel_size,
-            (config.hidden_size//config.num_attention_heads)*3)
-        #[bs,3*h//tp]->[bs,nh//tp,3*h//nh]
-        mixed_qkv = qkv.view(*new_tensor_shape)
-        split_arg_list = [
-            config.hidden_size//config.num_attention_heads,
-            config.hidden_size//config.num_attention_heads,
-            config.hidden_size//config.num_attention_heads
-        ]
-        # print_rank0(f'dctb attn mixed_qkv:{mixed_qkv.size()}')
-        #[bs,nh//tp,3*h//nh]->3*[bs, nh//tp, hn] hn==head hidden
-        (query, key, value) = torch.split(mixed_qkv, split_arg_list, dim=2,)
+        if getattr(config, 'group_query_attention', False):
+            # GQA path
+            new_tensor_shape = qkv.size()[:-1] + (
+                config.num_attention_heads // config.tensor_model_parallel_size + 
+                2 * (config.num_query_groups // config.tensor_model_parallel_size),
+                config.head_dim
+            )
+            # [bs, (nh+2*nkv)//tp * head_dim] -> [bs, (nh+2*nkv)//tp, head_dim]
+            mixed_qkv = qkv.view(*new_tensor_shape)
+            
+            num_q_heads = config.num_attention_heads // config.tensor_model_parallel_size
+            num_kv_heads = config.num_query_groups // config.tensor_model_parallel_size
+            split_arg_list = [num_q_heads, num_kv_heads, num_kv_heads]
+            
+            # Split along head dimension (dim=-2) assuming packed layout [Q, K, V]
+            (query, key, value) = torch.split(mixed_qkv, split_arg_list, dim=-2)
+        else:
+            # MHA path (Original)
+            new_tensor_shape = qkv.size()[:-1] + (
+                config.num_attention_heads//config.tensor_model_parallel_size,
+                (config.hidden_size//config.num_attention_heads)*3)
+            #[bs,3*h//tp]->[bs,nh//tp,3*h//nh]
+            mixed_qkv = qkv.view(*new_tensor_shape)
+            split_arg_list = [
+                config.hidden_size//config.num_attention_heads,
+                config.hidden_size//config.num_attention_heads,
+                config.hidden_size//config.num_attention_heads
+            ]
+            # print_rank0(f'dctb attn mixed_qkv:{mixed_qkv.size()}')
+            #[bs,nh//tp,3*h//nh]->3*[bs, nh//tp, hn] hn==head hidden
+            (query, key, value) = torch.split(mixed_qkv, split_arg_list, dim=2,)
+            
         # print_rank0(f'dctb attn query:{query.size()} key:{key.size()}value:{value.size()}')
         with torch.cuda.stream(stream):
             q, k, v = [x.contiguous()
@@ -250,9 +270,14 @@ class DCFunc:
     @staticmethod
     def attn_bwd(config,data,stream):
         grad_output,q_padded,k_padded,v_padded,out_padded,softmax_lse,cu_seqlens_q,cu_seqlens_kv,rng_state = data
-        new_tensor_shape = grad_output.size()[:-1] + (
-            config.num_attention_heads//config.tensor_model_parallel_size,
-            (config.hidden_size//config.num_attention_heads))
+        if getattr(config, 'group_query_attention', False):
+            new_tensor_shape = grad_output.size()[:-1] + (
+                config.num_attention_heads//config.tensor_model_parallel_size,config.head_dim)
+        else:
+            new_tensor_shape = grad_output.size()[:-1] + (
+                config.num_attention_heads//config.tensor_model_parallel_size,
+                (config.hidden_size//config.num_attention_heads))
+
         #[bs,h//tp] ->[bs,nh//tp,hn]
         grad_output = grad_output.view(*new_tensor_shape).contiguous()
         dq,dk,dv,*_= pymha_varlen_bwd(grad_output
@@ -281,12 +306,24 @@ class DCFunc:
             dtype = torch.bfloat16
         else:
             dtype = torch.float16
-        dgrad_output = torch.empty(dq.size(0),dq.size(1),dq.size(2) + dk.size(2) + dv.size(2), dtype=dtype,device=torch.cuda.current_device())
-        with torch.cuda.stream(stream):
-            #[bs,hn//tp,3hn]
-            torch.cat((dq, dk, dv), dim=2, out=dgrad_output)
-        #[bs,3h//tp]
-        dgrad_output = dgrad_output.view(dgrad_output.shape[0],-1)
+        
+        if getattr(config, 'group_query_attention', False):
+            # GQA Path
+            with torch.cuda.stream(stream):
+                # [..., nq, head_dim] + [..., nk, head_dim] + [..., nv, head_dim]
+                # Cat along head dimension (dim=1)
+                dgrad_concat = torch.cat((dq, dk, dv), dim=1)
+                # Flatten: [tokens, (nq+2nk)*head_dim]
+                dgrad_output = dgrad_concat.view(dgrad_concat.shape[0], -1).to(dtype)
+        else:
+            # MHA Path (Original)
+            dgrad_output = torch.empty(dq.size(0),dq.size(1),dq.size(2) + dk.size(2) + dv.size(2), dtype=dtype,device=torch.cuda.current_device())
+            with torch.cuda.stream(stream):
+                #[bs,hn//tp,3hn]
+                torch.cat((dq, dk, dv), dim=2, out=dgrad_output)
+            #[bs,3h//tp]
+            dgrad_output = dgrad_output.view(dgrad_output.shape[0],-1)
+            
         return dgrad_output
     @staticmethod
     def ln_mlp_bwd(config,data,stream):
@@ -1387,8 +1424,17 @@ class DCTB(torch.nn.Module):
             dtype = torch.float16
         # print_rank0(f'dctb dtype:{dtype}')
         self.ln_attn_weight_first = Parameter(torch.empty(config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
-        self.column_attn_weight_first = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
-        self.linear_attn_weight_first = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        if not config.group_query_attention:
+            self.column_attn_weight_first = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        else:
+            total_head_num = config.num_attention_heads + 2 * config.num_query_groups
+            combined_iter_size = total_head_num * config.head_dim
+            self.column_attn_weight_first = Parameter(torch.empty(int(combined_iter_size/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        if not config.group_query_attention:
+            self.linear_attn_weight_first = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        else:
+            query_iter_size = config.num_attention_heads * config.head_dim
+            self.linear_attn_weight_first = Parameter(torch.empty(config.hidden_size,int(query_iter_size/config.tensor_model_parallel_size),dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
         self.ln_attn_bias_first = Parameter(torch.empty(config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
         self.ln_mlp_weight_first = Parameter(torch.empty(config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
         # self.column_mlp_weight_first = Parameter(torch.empty(int((2*config.ffn_hidden_size)/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
@@ -1396,8 +1442,19 @@ class DCTB(torch.nn.Module):
         self.ln_mlp_bias_first = Parameter(torch.empty(config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
         #second layer means last mb fwd weight which uses for bwd
         self.ln_attn_weight_second = Parameter(torch.empty(config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
-        self.column_attn_weight_second = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
-        self.linear_attn_weight_second = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        if not config.group_query_attention:
+            self.column_attn_weight_second = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        else:
+            total_head_num = config.num_attention_heads + 2 * config.num_query_groups
+            combined_iter_size = total_head_num * config.head_dim
+            self.column_attn_weight_second = Parameter(torch.empty(int(combined_iter_size/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        if not config.group_query_attention:
+            self.linear_attn_weight_second = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        else:
+            query_iter_size = config.num_attention_heads * config.head_dim
+            self.linear_attn_weight_second = Parameter(torch.empty(config.hidden_size,int(query_iter_size/config.tensor_model_parallel_size),dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        #self.column_attn_weight_second = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
+        #self.linear_attn_weight_second = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
         self.ln_attn_bias_second = Parameter(torch.empty(config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
         self.ln_mlp_weight_second = Parameter(torch.empty(config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))
         # self.column_mlp_weight_second = Parameter(torch.empty(int((2*config.ffn_hidden_size)/config.tensor_model_parallel_size),config.hidden_size,dtype=dtype,device=f"cuda:{torch.cuda.current_device()}"))

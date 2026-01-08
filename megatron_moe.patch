@@ -1,7 +1,7 @@
-From 16fe2ede2d44f1b5c8c6961903e62fdddbc3fab9 Mon Sep 17 00:00:00 2001
-From: Your Name <1401448923@qq.com>
-Date: Thu, 24 Oct 2024 09:39:26 +0000
-Subject: [PATCH] DCLLM
+From 2bcae727350ff93dab8ba63628bcf0e61dae0329 Mon Sep 17 00:00:00 2001
+From: AndroidSheepy <androidsheepy@outlook.com>
+Date: Thu, 8 Jan 2026 03:52:30 +0000
+Subject: [PATCH] Temporary patch
 
 ---
  megatron/core/pipeline_parallel/schedules.py  | 419 +++++++++++++++---
@@ -13,16 +13,16 @@ Subject: [PATCH] DCLLM
  megatron/core/transformer/moe/moe_utils.py    |   8 +-
  megatron/core/transformer/moe/router.py       |  26 +-
  .../core/transformer/moe/token_dispatcher.py  |  21 +-
- .../core/transformer/transformer_config.py    |   2 +-
- megatron/training/arguments.py                |  13 +-
+ .../core/transformer/transformer_config.py    |   6 +-
+ megatron/training/arguments.py                |  17 +-
  .../training/optimizer_param_scheduler.py     |   4 +-
  megatron/training/training.py                 | 391 ++++++++--------
  megatron/training/utils.py                    |  32 +-
  pretrain_gpt.py                               |  59 ++-
- 15 files changed, 759 insertions(+), 313 deletions(-)
+ 15 files changed, 767 insertions(+), 313 deletions(-)
 
 diff --git a/megatron/core/pipeline_parallel/schedules.py b/megatron/core/pipeline_parallel/schedules.py
-index 1700619e..18c70acd 100644
+index 1700619e9..18c70acd8 100644
 --- a/megatron/core/pipeline_parallel/schedules.py
 +++ b/megatron/core/pipeline_parallel/schedules.py
 @@ -5,13 +5,13 @@ from typing import Callable, Iterator, List, Optional, Union
@@ -617,7 +617,7 @@ index 1700619e..18c70acd 100644
          # Launch any remaining grad reductions.
          if no_sync_context is not None:
 diff --git a/megatron/core/tensor_parallel/cross_entropy.py b/megatron/core/tensor_parallel/cross_entropy.py
-index 1614dbb4..6b3d464b 100644
+index 1614dbb45..6b3d464b7 100644
 --- a/megatron/core/tensor_parallel/cross_entropy.py
 +++ b/megatron/core/tensor_parallel/cross_entropy.py
 @@ -1,7 +1,7 @@
@@ -638,7 +638,7 @@ index 1614dbb4..6b3d464b 100644
          torch.distributed.all_reduce(
              logits_max, op=torch.distributed.ReduceOp.MAX, group=get_tensor_model_parallel_group()
 diff --git a/megatron/core/tensor_parallel/mappings.py b/megatron/core/tensor_parallel/mappings.py
-index efc901fb..cf622540 100644
+index efc901fb0..cf6225401 100644
 --- a/megatron/core/tensor_parallel/mappings.py
 +++ b/megatron/core/tensor_parallel/mappings.py
 @@ -197,7 +197,7 @@ def _gather_along_first_dim_expert_parallel(input_):
@@ -739,7 +739,7 @@ index efc901fb..cf622540 100644
  
  def all_to_all_sp2hp(input_):
 diff --git a/megatron/core/timers.py b/megatron/core/timers.py
-index b61eb4ed..b46a3d1a 100644
+index b61eb4ed2..b46a3d1af 100644
 --- a/megatron/core/timers.py
 +++ b/megatron/core/timers.py
 @@ -143,7 +143,7 @@ class Timer(TimerBase):
@@ -774,7 +774,7 @@ index b61eb4ed..b46a3d1a 100644
  
      def _get_global_min_max_time_string(self, names, reset, barrier, normalizer, max_only):
 diff --git a/megatron/core/transformer/moe/experts.py b/megatron/core/transformer/moe/experts.py
-index 7509126a..ec26e9fe 100644
+index 7509126a6..ec26e9fe5 100644
 --- a/megatron/core/transformer/moe/experts.py
 +++ b/megatron/core/transformer/moe/experts.py
 @@ -4,6 +4,7 @@ from typing import Tuple
@@ -844,7 +844,7 @@ index 7509126a..ec26e9fe 100644
      def sharded_state_dict(self, prefix='', sharded_offsets=(), metadata=None):
          raise NotImplementedError(
 diff --git a/megatron/core/transformer/moe/moe_layer.py b/megatron/core/transformer/moe/moe_layer.py
-index d42f409a..d7cce825 100644
+index d42f409a0..d7cce8256 100644
 --- a/megatron/core/transformer/moe/moe_layer.py
 +++ b/megatron/core/transformer/moe/moe_layer.py
 @@ -3,6 +3,7 @@
@@ -896,7 +896,7 @@ index d42f409a..d7cce825 100644
 -        return output, mlp_bias
 +        return output,None
 diff --git a/megatron/core/transformer/moe/moe_utils.py b/megatron/core/transformer/moe/moe_utils.py
-index 9af23f19..454a7df9 100644
+index 9af23f191..454a7df9e 100644
 --- a/megatron/core/transformer/moe/moe_utils.py
 +++ b/megatron/core/transformer/moe/moe_utils.py
 @@ -3,6 +3,7 @@
@@ -943,7 +943,7 @@ index 9af23f19..454a7df9 100644
      probs = torch.softmax(scores, dim=-1, dtype=torch.float32).type_as(logits)
  
 diff --git a/megatron/core/transformer/moe/router.py b/megatron/core/transformer/moe/router.py
-index 54f8223b..f88333b2 100644
+index 54f8223b2..f88333b2e 100644
 --- a/megatron/core/transformer/moe/router.py
 +++ b/megatron/core/transformer/moe/router.py
 @@ -59,7 +59,9 @@ class Router(ABC, MegatronModule):
@@ -992,7 +992,7 @@ index 54f8223b..f88333b2 100644
 +            # print(f'indices:{indices}')
 +            return scores, indices
 diff --git a/megatron/core/transformer/moe/token_dispatcher.py b/megatron/core/transformer/moe/token_dispatcher.py
-index e0e112d9..fb1b06ab 100644
+index e0e112d94..fb1b06ab4 100644
 --- a/megatron/core/transformer/moe/token_dispatcher.py
 +++ b/megatron/core/transformer/moe/token_dispatcher.py
 @@ -4,6 +4,7 @@ from abc import abstractmethod
@@ -1093,7 +1093,7 @@ index e0e112d9..fb1b06ab 100644
  
          # Unpermutation 1: AlltoAll output to output
 diff --git a/megatron/core/transformer/transformer_config.py b/megatron/core/transformer/transformer_config.py
-index 250b2fdc..641683fb 100644
+index 250b2fdcd..c86a9e2c3 100644
 --- a/megatron/core/transformer/transformer_config.py
 +++ b/megatron/core/transformer/transformer_config.py
 @@ -17,7 +17,7 @@ class TransformerConfig(ModelParallelConfig):
@@ -1105,8 +1105,22 @@ index 250b2fdc..641683fb 100644
      ####################
      # model architecture
      ####################
+@@ -27,9 +27,13 @@ class TransformerConfig(ModelParallelConfig):
+     hidden_size: int = 0
+     """Transformer hidden size."""
+ 
++    head_dim: int = None
++
+     num_attention_heads: int = 0
+     """Number of transformer attention heads."""
+ 
++    group_query_attention: bool = False
++
+     num_query_groups: int = None
+     """Number of query groups for group query attention. If None, normal attention is used."""
+ 
 diff --git a/megatron/training/arguments.py b/megatron/training/arguments.py
-index 8bfffd2c..5738c9f1 100644
+index 8bfffd2c4..aa19a9e53 100644
 --- a/megatron/training/arguments.py
 +++ b/megatron/training/arguments.py
 @@ -382,8 +382,8 @@ def validate_args(args, defaults={}):
@@ -1120,17 +1134,28 @@ index 8bfffd2c..5738c9f1 100644
      if args.save is not None:
          assert args.save_interval is not None
      # Mixed precision checks.
-@@ -559,7 +559,8 @@ def core_transformer_config_from_args(args, config_class=None):
+@@ -559,7 +559,10 @@ def core_transformer_config_from_args(args, config_class=None):
      kw_args['persist_layer_norm'] = not args.no_persist_layer_norm
      kw_args['layernorm_zero_centered_gamma'] = args.apply_layernorm_1p
      kw_args['layernorm_epsilon'] = args.norm_epsilon
 -    kw_args['deallocate_pipeline_outputs'] = True
 +    # kw_args['deallocate_pipeline_outputs'] = True
 +    kw_args['deallocate_pipeline_outputs'] = False
++    kw_args['group_query_attention'] = args.group_query_attention
++    kw_args['head_dim'] = args.head_dim
      kw_args['pipeline_dtype'] = args.params_dtype
      kw_args['batch_p2p_comm'] = not args.overlap_p2p_comm
      kw_args['num_moe_experts'] = args.num_experts
-@@ -1170,7 +1171,7 @@ def _add_learning_rate_args(parser):
+@@ -717,6 +720,8 @@ def _add_network_size_args(parser):
+                        'if not provided.')
+     group.add_argument('--group-query-attention', action='store_true',
+                           help='Use group-query attention.')
++    group.add_argument('--head-dim', type=int, default=None,
++                       help='Dim for each attention head when GQA is enabled')
+     group.add_argument('--num-query-groups', type=int, default=1)
+ 
+     group.add_argument('--max-position-embeddings', type=int, default=None,
+@@ -1170,7 +1175,7 @@ def _add_learning_rate_args(parser):
      group.add_argument('--warmup', type=int, default=None,
                         help='Old lr warmup argument, do not use. Use one of the'
                         '--lr-warmup-* arguments above')
@@ -1139,7 +1164,7 @@ index 8bfffd2c..5738c9f1 100644
                         help='Minimum value for learning rate. The scheduler'
                         'clip values below this threshold.')
      group.add_argument('--override-opt_param-scheduler', action='store_true',
-@@ -1631,7 +1632,7 @@ def _add_moe_args(parser):
+@@ -1631,7 +1636,7 @@ def _add_moe_args(parser):
                         help='Add noise to the input tensor by applying jitter with a specified epsilon value.')
      group.add_argument('--moe-token-dispatcher-type', type=str,
                         choices=['allgather', 'alltoall'],
@@ -1148,7 +1173,7 @@ index 8bfffd2c..5738c9f1 100644
                         help='.')
      group.add_argument('--moe-per-layer-logging', action='store_true',
                         help='Enable per-layer logging for MoE, currently supports auxiliary loss and z loss.')
-@@ -1646,7 +1647,7 @@ def _add_moe_args(parser):
+@@ -1646,7 +1651,7 @@ def _add_moe_args(parser):
                         help='Enable checkpointing for moe_layer, should be used when memory is not sufficient.')
      group.add_argument('--moe-extended-tp', action='store_true',
                         help='Alternative to expert parallelism, all experts are sharded across TPXEP domain.')
@@ -1158,7 +1183,7 @@ index 8bfffd2c..5738c9f1 100644
  
  def _add_experimental_args(parser):
 diff --git a/megatron/training/optimizer_param_scheduler.py b/megatron/training/optimizer_param_scheduler.py
-index 54a45ef0..4a670653 100644
+index 54a45ef09..4a670653a 100644
 --- a/megatron/training/optimizer_param_scheduler.py
 +++ b/megatron/training/optimizer_param_scheduler.py
 @@ -21,8 +21,8 @@ class OptimizerParamScheduler(object):
@@ -1173,7 +1198,7 @@ index 54a45ef0..4a670653 100644
  
          self.lr_warmup_steps = lr_warmup_steps
 diff --git a/megatron/training/training.py b/megatron/training/training.py
-index b33b85ea..909070dc 100644
+index b33b85eab..909070dc2 100644
 --- a/megatron/training/training.py
 +++ b/megatron/training/training.py
 @@ -17,7 +17,7 @@ import time
@@ -1625,7 +1650,7 @@ index b33b85ea..909070dc 100644
      writer = get_tensorboard_writer()
      if writer:
 diff --git a/megatron/training/utils.py b/megatron/training/utils.py
-index 61117576..82423292 100644
+index 61117576e..824232922 100644
 --- a/megatron/training/utils.py
 +++ b/megatron/training/utils.py
 @@ -321,10 +321,16 @@ def get_batch_on_this_tp_rank(data_iterator):
@@ -1675,7 +1700,7 @@ index 61117576..82423292 100644
         elif mpu.is_pipeline_last_stage():
             tokens=None
 diff --git a/pretrain_gpt.py b/pretrain_gpt.py
-index 6ba99de7..2bd0fd58 100644
+index 6ba99de75..2bd0fd585 100644
 --- a/pretrain_gpt.py
 +++ b/pretrain_gpt.py
 @@ -4,7 +4,8 @@
