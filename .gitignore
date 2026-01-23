@@ -16,3 +16,11 @@ cof_workspace/
 search/jhe/*.json
 search/jhe2/*.json
 .dcllm_config_tmp
+script/*.log/
+data/llama-data/
+script/dcllm/
+script/standard/
+script/standard/*.json
+search/config/best.json
+script/dhellam/
+search/config/
