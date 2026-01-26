@@ -121,11 +121,11 @@ mkdir /tmp/coflog
 ```
 
 ### Megatron
-We develop `DHeLlam` atop `Megatron-LM-Corev0.5.0`. All modifications are collected in **megatron.patch** and you can apply it directly by *git apply*.
+We develop `DHeLlam` atop `Megatron-LM-Corev0.7.0`. All modifications are collected in **megatron.patch** and you can apply it directly by *git apply*.
 ```sh
 cd 3rdparty/Megatron-LM
-git checkout -b dhellam
-git apply --whitespace=nowarn ../../megatron_moe.patch
+git checkout -b core_r0.7.0
+git apply --whitespace=nowarn ../../megatron.patch
 ```
 
 # Usage: 1-click demo!
