@@ -3,10 +3,10 @@ sys.path.insert(0,'/data/haiqwa/gpt/gpt/code/DCLLM')
 import torch
 import torch.distributed
 from dcllm.benchmark import benchmark_ms
-from dcllm._Clib import pygemm
+from dhellam._Clib import pygemm
 from dcllm.layernorm import pylayernorm_fwd, pylayernorm_bwd
 from dcllm.swiglu import swiglu, swiglu_back
-from dcllm._Clib import pymha_varlen_fwd, pymha_varlen_bwd
+from dhellam._Clib import pymha_varlen_fwd, pymha_varlen_bwd
 from dcllm.bda import bda_fwd, bda_bwd
 from dcllm.common import print_rank0
 from collections import defaultdict

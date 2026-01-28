@@ -1,4 +1,4 @@
-from dcllm._Clib import pymha_varlen_fwd, pymha_varlen_bwd
+from dhellam._Clib import pymha_varlen_fwd, pymha_varlen_bwd
 import torch
 torch.cuda.memory._record_memory_history(max_entries=100000)
 def compute_qk(tp_size,seq,hidden,mb,num_attention_head):

@@ -1,4 +1,4 @@
-from dcllm._Clib import pymha_varlen_fwd, pymha_varlen_bwd
+from dhellam._Clib import pymha_varlen_fwd, pymha_varlen_bwd
 import torch
 
 

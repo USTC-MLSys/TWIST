@@ -4,10 +4,10 @@ from dcllm.swiglu import  swiglu_back
 import torch
 import torch.distributed
 from dcllm.benchmark import benchmark_ms, benchmark_ms_ops
-from dcllm._Clib import pygemm
+from dhellam._Clib import pygemm
 from dcllm.layernorm import pylayernorm_fwd, pylayernorm_bwd
 from dcllm.swiglu import swiglu
-from dcllm._Clib import pymha_varlen_fwd, pymha_varlen_bwd
+from dhellam._Clib import pymha_varlen_fwd, pymha_varlen_bwd
 from dcllm.bda import bda_fwd, bda_bwd
 from dcllm.common import print_rank0
 from dcllm import reduce_scatter_along_first_dim,gather_along_first_dim,pymha_varlen_fwd

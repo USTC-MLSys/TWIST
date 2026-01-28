@@ -1,4 +1,4 @@
-# from dcllm._Clib import pybda
+# from dhellam._Clib import pybda
 from dcllm.bda import bda_fwd, bda_bwd
 from torch.nn.functional import dropout
 import torch

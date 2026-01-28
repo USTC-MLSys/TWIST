@@ -1,6 +1,6 @@
 import torch
 # from dcllm import gemm_fwd
-from dcllm._Clib import pygemm as gemm
+from dhellam._Clib import pygemm as gemm
 import argparse
 import torch.distributed as dist
 

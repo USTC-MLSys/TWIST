@@ -1,4 +1,4 @@
-from dcllm._Clib import pygemm as gemm
+from dhellam._Clib import pygemm as gemm
 import torch
 import unittest
 import time

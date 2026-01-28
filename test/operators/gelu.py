@@ -1,4 +1,4 @@
-from dcllm._Clib import pygelu
+from dhellam._Clib import pygelu
 from torch.nn.functional import gelu
 import torch
 

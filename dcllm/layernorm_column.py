@@ -1,6 +1,6 @@
 import torch
 from typing import Optional, Tuple, Union
-from dcllm._Clib import pygemm as gemm
+from dhellam._Clib import pygemm as gemm
 from .common import get_workspace,print_rank0
 from torch import matmul
 import time
