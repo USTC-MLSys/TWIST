@@ -1,5 +1,6 @@
 import transformer_engine
-import transformer_engine_extensions as tex
+import transformer_engine_torch as tex
+from transformer_engine.pytorch.constants import TE_DType
 import torch
 from typing import Union, Tuple, Optional
 import time
@@ -35,12 +36,14 @@ def pylayernorm_fwd(inp: torch.Tensor,
             current_stream.synchronize()
             start_time = time.time()
             ln_out, mu, rsigma = tex.layernorm_fwd(inputmat, ln_weight,
-                ln_bias, eps, fwd_sm_margin, zero_centered_gamma)
+                ln_bias, eps, None, None, TE_DType[inputmat.dtype],
+                fwd_sm_margin, zero_centered_gamma)
             current_stream.synchronize()
             elapsed_time = time.time()-start_time
         else:
             ln_out, mu, rsigma = tex.layernorm_fwd(inputmat, ln_weight,
-                ln_bias, eps, fwd_sm_margin, zero_centered_gamma)
+                ln_bias, eps, None, None, TE_DType[inputmat.dtype],
+                fwd_sm_margin, zero_centered_gamma)
     
     return ln_out.view_as(inp),mu,rsigma,elapsed_time
 
