@@ -234,8 +234,8 @@ setup(
         ext_modules=[cpp_extension.CUDAExtension(
                     name='dhellam._Clib',
                     sources=cpp_and_cu_files,
-                    include_dirs=cpp_extension.include_paths(cuda=True)+[Path(this_dir) / 'csrc/operators/']+flash_atten_include,
-                    library_dirs=cpp_extension.library_paths(cuda=True)+['/usr/local/cuda/lib64'],
+                    include_dirs=cpp_extension.include_paths('cuda')+[Path(this_dir) / 'csrc/operators/']+flash_atten_include,
+                    library_dirs=cpp_extension.library_paths('cuda')+['/usr/local/cuda/lib64'],
                     extra_compile_args={
                             'cxx':['-O3', '-std=c++17'] + generator_flag,
                             'nvcc':strip_empty_entries(nvcc_args())+ generator_flag
