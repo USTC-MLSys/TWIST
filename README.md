@@ -84,7 +84,11 @@ Then the dataset is collected in `data/llama-data/`, which can be handled by **M
 * cuda>=12.4
 
 
-We strongly recommand using *docker* to install `DHeLlam` and run examples. You can download available and public docker images in [NGC](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch/tags). In this paper, we evalute `DHeLlam` based on the public docker image with the tag of `nvcr.io/nvidia/pytorch:24.03-py3`, which contains essential libraries such as **apex, pytorch, cuda**. 
+We strongly recommand using *docker* to install `DHeLlam` and run examples. You can download available and public docker images in our official dockerhub:
+```bash
+docker pull electicllama/dhellam-public:v3
+```
+In this paper, we evalute `DHeLlam` based on the public docker image with the tag of `nvcr.io/nvidia/pytorch:24.03-py3`, which contains essential libraries such as **apex, pytorch, cuda**. 
 
 To support Flash-Attention, the compute capability of NVIDIA GPU must be larger than 8.0, and you can access the following url to check if your device could satisfy the requirements: [NVIDIA GPU Products](https://developer.nvidia.com/cuda-gpus)
 
@@ -113,6 +117,9 @@ MAX_JOBS=32 python setup.py install
 # install grouped_gemm for MoE
 cd 3rdparty/grouped_gemm
 python setup.py install
+# install Megatron
+cd 3rdparty/Megatron-LM
+pip install -e .
 # install misc libraries
 pip install sentencepiece
 pip install cofutils
@@ -120,7 +127,7 @@ pip install cofutils
 mkdir /tmp/coflog
 ```
 
-### Megatron
+### Megatron (temporarily abandoned)
 We develop `DHeLlam` atop `Megatron-LM-Corev0.7.0`. All modifications are collected in **megatron.patch** and you can apply it directly by *git apply*.
 ```sh
 cd 3rdparty/Megatron-LM
