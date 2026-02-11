@@ -19,7 +19,7 @@ from dcllm.template_launch import template_fwd_new, template_bwd_new
 from dcllm.global_variables import GLOBAL_VARIABLES
 from dcllm import pylayernorm_fwd,pylayernorm_bwd
 from megatron.core.transformer.moe.router import MoEAuxLossAutoScaler
-from megatron.training import get_num_microbatches
+from megatron.core.num_microbatches_calculator import get_num_microbatches
 def loss_cal_func(loss_mask: torch.Tensor, output_tensor: torch.Tensor):
     """Loss function.
 
@@ -114,9 +114,12 @@ def post_process(output_layer, hidden_states, ln_weight,ln_bias,labels, loss_mas
         loss  = loss/num_mb
         if args.num_experts>0:
             # Calculate the loss scale based on the grad_scale_func if available, else default to 1.
-            loss_scale = (
-                loss_scale_func(torch.tensor(1.0, device=loss.device))
-            )
+            if loss_scale_func is not None:
+                loss_scale = (
+                    loss_scale_func(torch.tensor(1.0, device=loss.device))
+                )
+            else:
+                loss_scale = torch.tensor(1.0, device=loss.device)
             # Set the loss scale
             MoEAuxLossAutoScaler.set_loss_scale(loss_scale / get_num_microbatches())
         if loss_scale_func is not None:

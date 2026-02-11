@@ -11,6 +11,7 @@ from dcllm import gemm_fwd,pylayernorm_fwd,gather_along_first_dim,pymha_varlen_f
 from megatron.core import parallel_state, tensor_parallel
 from megatron.core.transformer.moe.experts import GroupedMLP
 from megatron.core.transformer.moe.router import TopKRouter
+from megatron.core.transformer.moe.moe_utils import get_default_model_comm_pgs
 from dcllm.bda import bda_fwd,bda_bwd
 from dcllm.swiglu import swiglu,swiglu_back
 from dcllm.common import print_rank0
@@ -20,14 +21,6 @@ from dcllm.template_launch import template_fwd_new, template_bwd_new
 # import sys
 # sys.path.append('/data/haiqwa/jhe/Megatron-LM-Core-v0.5.0')
 from megatron.training import get_args
-from megatron.core.parallel_state import (
-    get_expert_model_parallel_group,
-    get_global_memory_buffer,
-    get_tensor_and_expert_parallel_group,
-    get_tensor_model_parallel_group,
-    get_tensor_model_parallel_rank,
-    get_tensor_model_parallel_world_size,
-)
 from cofutils import cofnsys,cofcsv
 from typing import List, Type
 from dcllm.global_variables import GLOBAL_VARIABLES
@@ -374,7 +367,7 @@ class DCFunc:
     @staticmethod
     def moe_route_bwd(config,data,stream):
         grad_output,route_ctx,restore = data
-        # print_rank0(f'route_bwd :{grad_output.size()}')
+        # grad_output is [num_tokens, num_experts]; use its size to restore route_ctx[1]
         expected_size = grad_output.numel()
         restore_sliced = restore.view(-1)[:expected_size]
         route_ctx[1].data=restore_sliced.reshape(grad_output.size())
@@ -398,7 +391,17 @@ class DCFunc:
         dispatched_input, tokens_per_expert,experts = data
         # with torch.enable_grad():
             # dispatched_input.requires_grad_(True)
-        experts_ctx,_ = template_fwd_new(experts,dispatched_input,tokens_per_expert,stream=stream)
+        # permuted_probs is required by GroupedMLP.forward(); use ones to avoid
+        # double-applying probs (they are already applied during unpermute_second).
+        permuted_probs = torch.ones(
+            dispatched_input.size(0), dtype=dispatched_input.dtype,
+            device=dispatched_input.device,
+        )
+        experts_ctx,_ = template_fwd_new(experts,dispatched_input,tokens_per_expert,permuted_probs,stream=stream)
+        # GroupedMLP.forward() returns (fc2_output, mlp_bias=None); unwrap to keep
+        # ctx[1] as a single tensor so that .detach()/.data and autograd.backward work.
+        if isinstance(experts_ctx[1], tuple):
+            experts_ctx[1] = experts_ctx[1][0]
         return experts_ctx
     @staticmethod
     def grouped_gemm_bwd(config,data,stream):
@@ -677,26 +680,57 @@ class DCoperation:
         if operation ==60:
             input= kwargs['output']
             moe_route = weight['moe_route']
-            route_ctx = dcfunc.moe_route_fwd(config,(input,moe_route),stream)
-            # scores, indices
-            probs,indices = route_ctx[1]
+            # todo Add the logic of expert capacity
+            # Temporarily disable capacity dropping — dcllm has its own token
+            # dispatch (permute + AlltoAll + unpermute) and does not rely on the
+            # router's capacity constraints.  Without this, capacity dropping may
+            # remove some (token, expert) pairs so that routing_map.nonzero()
+            # is no longer a multiple of topk, breaking the view(-1, topk) below.
+            _saved_cap = moe_route.config.moe_expert_capacity_factor
+            moe_route.config.moe_expert_capacity_factor = None
+            with torch.enable_grad():
+                input.requires_grad_(True)
+                route_ctx = dcfunc.moe_route_fwd(config,(input,moe_route),stream)
+            moe_route.config.moe_expert_capacity_factor = _saved_cap
+            # New TopKRouter returns (routing_probs, routing_map) where
+            #   routing_probs: [num_tokens, num_experts] (scattered)
+            #   routing_map:   [num_tokens, num_experts] (boolean mask)
+            # With capacity dropping disabled, every row has exactly topk
+            # non-zero / True entries.
+            # Convert to the old format expected by preprocess/permute/unpermute:
+            #   probs:   [num_tokens, topk]
+            #   indices: [num_tokens, topk]  (integer expert ids)
+            routing_probs, routing_map = route_ctx[1]
+            topk = config.moe_router_topk if hasattr(config, 'moe_router_topk') else routing_map.sum(dim=-1).max().item()
+            indices = routing_map.nonzero(as_tuple=False)[:, 1].view(-1, topk)
+            probs = torch.gather(routing_probs, dim=1, index=indices)
             probs_detach = probs.detach()
-            probs.data = weight['tmp']
-            route_ctx[1] = probs
-            # if torch.distributed.get_rank()==0:
-            #     print(f'jhe probs----->:{probs}')
+            # Save the original [num_tokens, num_experts] shape BEFORE .data overwrite
+            orig_route_probs_shape = routing_probs.shape
+            # Keep routing_probs (which has grad_fn) in route_ctx for backward
+            routing_probs.data = weight['tmp']
+            route_ctx[1] = routing_probs
             activation_dict['probs'] = probs_detach
             activation_dict['indices'] = indices
             activation_dict['route_ctx'] = route_ctx
+            # Save indices and routing_probs shape for backward scattering
+            activation_dict['route_indices'] = indices
+            activation_dict['route_probs_shape'] = orig_route_probs_shape
             output = None
         if operation == 61:
-            input,route_ctx = activation_dict['probs_dgrad'],activation_dict['route_ctx']
-            # print_rank0(f'probs_dgrad:{probs_dgrad}')
-            # print_rank0(f'route_ctx:{route_ctx}')
-            output = dcfunc.moe_route_bwd(config,(input,route_ctx,weight['restore']),stream)
+            probs_dgrad,route_ctx = activation_dict['probs_dgrad'],activation_dict['route_ctx']
+            # Scatter probs_dgrad [num_tokens, topk] back to [num_tokens, num_experts]
+            # to match routing_probs shape for torch.autograd.backward
+            route_indices = activation_dict['route_indices']
+            route_probs_shape = activation_dict['route_probs_shape']
+            grad_routing_probs = torch.zeros(route_probs_shape, dtype=probs_dgrad.dtype, device=probs_dgrad.device)
+            grad_routing_probs.scatter_(1, route_indices, probs_dgrad)
+            output = dcfunc.moe_route_bwd(config,(grad_routing_probs,route_ctx,weight['restore']),stream)
             activation_dict['moe_dgrads'] = output
             activation_dict.pop('route_ctx',None)
             activation_dict.pop('probs_dgrad',None)
+            activation_dict.pop('route_indices',None)
+            activation_dict.pop('route_probs_shape',None)
             output = None
         if operation == 62:
             indices = activation_dict['indices']
@@ -1408,13 +1442,14 @@ class DCTB(torch.nn.Module):
         # print_rank0(f'dctb jhe self.num_local_experts:{self.num_local_experts}')
         self.stream1 = stream1
         self.stream2 = stream2
-        self.experts_first = GroupedMLP(self.num_local_experts, config)
+        model_comm_pgs = get_default_model_comm_pgs()
+        self.experts_first = GroupedMLP(self.num_local_experts, config, model_comm_pgs=model_comm_pgs)
         self.experts_first.train()
-        self.route_first = TopKRouter(config)
+        self.route_first = TopKRouter(config, model_comm_pgs=model_comm_pgs)
         self.route_first.train()
-        self.experts_second = GroupedMLP(self.num_local_experts, config)
+        self.experts_second = GroupedMLP(self.num_local_experts, config, model_comm_pgs=model_comm_pgs)
         self.experts_second.train()
-        self.route_second = TopKRouter(config)
+        self.route_second = TopKRouter(config, model_comm_pgs=model_comm_pgs)
         self.route_second.train()
         self.tmp = tmp
         self.restore = restore

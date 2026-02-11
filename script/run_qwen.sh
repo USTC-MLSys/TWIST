@@ -1,13 +1,13 @@
 #!/bin/bash
-export CUDA_VISIBLE_DEVICES=4,5,6,7
-_GPUS_PER_NODE=4
+#export CUDA_VISIBLE_DEVICES=4,5,6,7
+_GPUS_PER_NODE=8
 _MASTER_ADDR=localhost
 _MASTER_PORT=12254
 _NNODES=1
 _NCCL_SOCKET_IFNAME=bond0
 _TENSOR_MODEL_PARALLEL_SIZE=1
 _PIPELINE_MODEL_PARALLEL_SIZE=2
-_EXPERT_MODEL_PARALLEL_SIZE=2
+_EXPERT_MODEL_PARALLEL_SIZE=4
 _CODE=../3rdparty/Megatron-LM/pretrain_gpt.py
 _DATA_PATH=../data/llama-data
 _CONFIG=
@@ -15,7 +15,7 @@ _SCHEDULE_CONFIG=../search/config/best_overlap.json
 _TOP_K=8
 _CAPACITY=1
 _MTYPE=qwen
-_NUM_LAYERS=4
+_NUM_LAYERS=48
 _HIDDEN_SIZE=2048
 _FFN_HIDDEN_SIZE=768
 _GROUP_QUERY_ATTENTION=true
@@ -167,6 +167,7 @@ TRAINING_ARGS=(
     --distributed-backend nccl
     --initial-loss-scale 65536
     --disable-bias-linear
+    --attention-backend flash
 )
 
 if [ "$_EXPERT_MODEL_PARALLEL_SIZE" -gt 1 ]; then
@@ -177,6 +178,8 @@ if [ "$_EXPERT_MODEL_PARALLEL_SIZE" -gt 1 ]; then
                     --bf16
                     --moe-expert-capacity-factor $_CAPACITY
                     --moe-router-topk $_TOP_K
+                    --moe-token-dispatcher-type alltoall
+                    --moe-use-legacy-grouped-gemm
     )
 else
     TRAINING_ARGS+=("--fp16") 

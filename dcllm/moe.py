@@ -23,7 +23,7 @@ def preprocess(indices: torch.Tensor,stream) -> torch.Tensor:
         config = get_args()
         num_experts = config.num_experts
         num_local_tokens_per_expert = torch.histc(
-            indices, bins=num_experts, min=0, max=num_experts
+            indices.to(torch.int64), bins=num_experts, min=0, max=num_experts
         )
         ep_size = config.expert_model_parallel_size
         
