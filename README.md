@@ -97,7 +97,7 @@ git submodule update --init --recursive
 
 ### DHeLlam
 ```sh
-pip install -e .
+pip install -e . --no-build-isolation
 ```
 or
 ```sh
@@ -134,7 +134,8 @@ We provide an Llama3.1-70B model with 8 layers as a demo, to quickly present the
 
 ```sh
 cd script
-bash run.sh
+# run dense model with te gemm and FA3
+bash run_dhelix_fp8.sh
 # run qwen model with GQA
 bash run_qwen.sh
 ```

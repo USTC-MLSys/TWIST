@@ -1,7 +1,7 @@
 #!/bin/bash
 export NVTE_FRAMEWORK=pytorch
 cd ../search/
-bash search.sh
+#bash search.sh
 cd ../script/
 _GPUS_PER_NODE=8
 _MASTER_ADDR=localhost
@@ -9,9 +9,9 @@ _MASTER_PORT=12344
 _NNODES=1
 _NCCL_SOCKET_IFNAME=bond0
 
-_TENSOR_MODEL_PARALLEL_SIZE=4
+_TENSOR_MODEL_PARALLEL_SIZE=8
 _CONTEXT_PARALLEL_SIZE=1
-_PIPELINE_MODEL_PARALLEL_SIZE=2
+_PIPELINE_MODEL_PARALLEL_SIZE=1
 _EXPERT_MODEL_PARALLEL_SIZE=1
 _NUM_EXPERTS=8
 _TOP_K=2
@@ -32,9 +32,13 @@ _NUM_ATTENTION_HEADS=64
 _SEQ_LENGTH=8192
 _VOCAB_SIZE=32000
 
+_GROUP_QUERY_ATTENTION=false
+_NUM_QUERY_GROUPS=8
+_HEAD_DIM=128
+
 _GLOBAL_BATCH_SIZE=16
 _MICRO_BATCH_SIZE=4
-_TRAIN_ITERS=5
+_TRAIN_ITERS=4
 
 _NODE_RANK=0
 
@@ -96,6 +100,14 @@ elif [ "$_MTYPE" = "llama" ]; then
 else
     echo "unsupported model type: $_MTYPE"
     exit 1
+fi
+
+if [ "$_GROUP_QUERY_ATTENTION" = "true" ]; then
+    GPT_MODEL_ARGS+=(
+    --group-query-attention
+    --num-query-groups $_NUM_QUERY_GROUPS
+    --head-dim $_HEAD_DIM
+    )
 fi
 
 

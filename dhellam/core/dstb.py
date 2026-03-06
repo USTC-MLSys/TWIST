@@ -9,6 +9,9 @@ from dhellam.common.common import print_rank0
 from dhellam import gemm_bwd,pylayernorm_bwd,gather_along_first_dim,pymha_varlen_bwd,_get_qkv_layout,reduce_scatter_along_first_dim
 from dhellam.operators.layernorm_column import dgrad_bwd,wgrad_bwd
 from megatron import get_args
+from megatron.core.extensions.transformer_engine import TEDotProductAttention
+from megatron.core.transformer.enums import AttnMaskType
+from megatron.core.packed_seq_params import PackedSeqParams
 from typing import List, Type
 from dhellam.common.global_variables import GLOBAL_VARIABLES
 from dhellam.operators.ring_attn import fa_cp_block_fwd,fa_cp_block_bwd
@@ -63,6 +66,16 @@ def bytes_to_gb(bytes):
 
 class DCFunc:
     @staticmethod
+    def _get_fp8_args():
+        """获取 FP8 相关参数"""
+        try:
+            args = get_args()
+            enable_fp8 = getattr(args, 'enable_fp8_gemm', False)
+            return enable_fp8
+        except:
+            return False
+    
+    @staticmethod
     def ln_attn(config, data, stream):
         input, ln_weight, ln_bias = data
         in_features = ln_weight.numel()
@@ -81,7 +94,8 @@ class DCFunc:
     def gemm_attn_column(config, data, stream): 
         #*  应该在这里特判一下应该就行，为CP>1的时候搞一个特殊的场景
         input, attn_column_weight = data
-        output,_ = gemm_fwd(config,input,attn_column_weight,None,"TN",False,0,True,stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        output,_ = gemm_fwd(config,input,attn_column_weight,None,"TN",False,0,False,stream,enable_fp8_quantization=enable_fp8)
 
         if config.context_parallel_size > 1:
             qkv = output
@@ -92,55 +106,77 @@ class DCFunc:
     def gemm_attn_linear(config, data, stream):
         input, attn_linear_weight = data
         input = input.view(-1,input.shape[-1])
-        output,_ = gemm_fwd(config,input,attn_linear_weight,None,"TN",False,0,True,stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        output,_ = gemm_fwd(config,input,attn_linear_weight,None,"TN",False,0,False,stream,enable_fp8_quantization=enable_fp8)
         return output, input
     @staticmethod
     def gemm_mlp_column(config, data, stream):
         input, mlp_column_weight = data
-        output,_ = gemm_fwd(config,input,mlp_column_weight,None,"TN",False,0,True,stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        output,_ = gemm_fwd(config,input,mlp_column_weight,None,"TN",False,0,False,stream,enable_fp8_quantization=enable_fp8)
         return output
     @staticmethod
     def gemm_mlp_linear(config, data, stream):
         input, mlp_linear_weight = data
         input = input.view(config.micro_batch_size*config.seq_length,-1)
-        output,_ = gemm_fwd(config,input,mlp_linear_weight,None,"TN",False,0,True,stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        output,_ = gemm_fwd(config,input,mlp_linear_weight,None,"TN",False,0,False,stream,enable_fp8_quantization=enable_fp8)
         return output, input
     @staticmethod
     def attn(config, data, stream):
-        qkv, cu_seqlens_q, cu_seqlens_kv = data
-        new_tensor_shape = qkv.size()[:-1] + (
-            config.num_attention_heads//config.tensor_model_parallel_size,
-            (config.hidden_size//config.num_attention_heads)*3)
-        #[bs,3*h//tp]->[bs,nh//tp,3*h//nh]
-        mixed_qkv = qkv.view(*new_tensor_shape)
-        split_arg_list = [
-            config.hidden_size//config.num_attention_heads,
-            config.hidden_size//config.num_attention_heads,
-            config.hidden_size//config.num_attention_heads
-        ]
-        #[bs,nh//tp,3*h//nh]->3*[bs, nh//tp, hn] hn==head hidden
-        (query, key, value) = torch.split(mixed_qkv, split_arg_list, dim=2,)
-        with torch.cuda.stream(stream):
-            q, k, v = [x.contiguous()
-                    for x in (query, key, value)]
-            attn_output, q_padded,k_padded,v_padded,out_padded,softmax_lse, p, rng_state = pymha_varlen_fwd(
-                        q,
-                        k,
-                        v,
-                        cu_seqlens_q,
-                        cu_seqlens_kv,
-                        config.seq_length,
-                        config.seq_length,
-                        0.1,
-                        0.125,
-                        True,
-                        False,
-                        0,
-                        False
-                    )
-            output = attn_output.view(config.micro_batch_size,config.seq_length, -1).contiguous()
+        qkv, cu_seqlens_q, cu_seqlens_kv, te_attn = data
+        if getattr(config, 'group_query_attention', False):
+            # GQA path
+            head_dim = config.head_dim
+            num_q_heads = config.num_attention_heads // config.tensor_model_parallel_size 
+            num_kv_heads = config.num_query_groups // config.tensor_model_parallel_size
             
-        return output,q_padded,k_padded,v_padded,out_padded,rng_state,softmax_lse 
+            new_tensor_shape = qkv.size()[:-1] + (
+                num_q_heads + 
+                2 * num_kv_heads,
+                head_dim
+            )
+            # [bs, (nh+2*nkv)//tp * head_dim] -> [bs, (nh+2*nkv)//tp, head_dim]
+            mixed_qkv = qkv.view(*new_tensor_shape)
+            
+            split_arg_list = [num_q_heads, num_kv_heads, num_kv_heads]
+            
+            # Split along head dimension (dim=-2) assuming packed layout [Q, K, V]
+            (query, key, value) = torch.split(mixed_qkv, split_arg_list, dim=-2)
+        else:
+            new_tensor_shape = qkv.size()[:-1] + (
+                config.num_attention_heads // config.tensor_model_parallel_size,
+                (config.hidden_size // config.num_attention_heads) * 3)
+            # [total_tokens, 3*h//tp] -> [total_tokens, nh//tp, 3*h//nh]
+            mixed_qkv = qkv.view(*new_tensor_shape)
+            split_arg_list = [
+                config.hidden_size // config.num_attention_heads,
+                config.hidden_size // config.num_attention_heads,
+                config.hidden_size // config.num_attention_heads
+            ]
+            # [total_tokens, nh//tp, 3*h//nh] -> 3 * [total_tokens, nh//tp, hn]
+            (query, key, value) = torch.split(mixed_qkv, split_arg_list, dim=2)
+        with torch.cuda.stream(stream):
+            q, k, v = [x.contiguous().requires_grad_(True) for x in (query, key, value)]
+            packed_seq_params = PackedSeqParams(
+                qkv_format='thd',
+                cu_seqlens_q=cu_seqlens_q,
+                cu_seqlens_kv=cu_seqlens_kv,
+                max_seqlen_q=config.seq_length,
+                max_seqlen_kv=config.seq_length,
+            )
+            with torch.enable_grad():
+                attn_output = te_attn(
+                    q, k, v,
+                    attention_mask=None,
+                    attn_mask_type=AttnMaskType.causal,
+                    packed_seq_params=packed_seq_params,
+                )
+            output = attn_output.view(config.micro_batch_size, config.seq_length, -1)
+            output = output.detach()
+        # ctx = [list of requires_grad inputs, output tensor with grad_fn]
+        attn_ctx = [[q, k, v], attn_output]
+        return output, attn_ctx
 
     @staticmethod
     def ring_attn_fwd(config,data,stream):
@@ -297,22 +333,26 @@ class DCFunc:
     @staticmethod
     def gemm_dgrad_mlp_c(config, data, stream):
         grad_output, mlp_column_weight = data
-        output,_ = dgrad_bwd(config,grad_output,mlp_column_weight,None,is_matmul=True,stream=stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        output,_ = dgrad_bwd(config,grad_output,mlp_column_weight,None,is_matmul=False,stream=stream,enable_fp8_quantization=enable_fp8)
         return output
     @staticmethod
     def gemm_dgrad_mlp_l(config, data, stream):
         grad_output, mlp_linear_weight = data
-        output,_ = dgrad_bwd(config,grad_output,mlp_linear_weight,None,is_matmul=True,stream=stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        output,_ = dgrad_bwd(config,grad_output,mlp_linear_weight,None,is_matmul=False,stream=stream,enable_fp8_quantization=enable_fp8)
         return output
     @staticmethod
     def gemm_dgrad_attn_c(config, data, stream):
         grad_output,attn_column_weight = data
-        output,_ = dgrad_bwd(config,grad_output,attn_column_weight,None,is_matmul=True,stream=stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        output,_ = dgrad_bwd(config,grad_output,attn_column_weight,None,is_matmul=False,stream=stream,enable_fp8_quantization=enable_fp8)
         return output
     @staticmethod
     def gemm_dgrad_attn_l(config,data,stream):
         grad_output,attn_linear_weight = data
-        output,_ = dgrad_bwd(config,grad_output,attn_linear_weight,None,is_matmul=True,stream=stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        output,_ = dgrad_bwd(config,grad_output,attn_linear_weight,None,is_matmul=False,stream=stream,enable_fp8_quantization=enable_fp8)
         #TODO 在这里要针对CP>1进行更改
         if config.context_parallel_size >1:
             dout = output
@@ -321,23 +361,27 @@ class DCFunc:
     @staticmethod
     def gemm_wgrad_attn_c(config,data,stream):
         input, grad_output, weight_main_grad = data
-        wgrad,_ = wgrad_bwd(config,grad_output,input,weight_main_grad,is_matmul=True,stream=stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        wgrad,_ = wgrad_bwd(config,grad_output,input,weight_main_grad,is_matmul=False,stream=stream,enable_fp8_quantization=enable_fp8)
         # print_rank0(f"weight_main_grad:{weight_main_grad.size()} wgrad:{wgrad.size()}")
         return None
     @staticmethod
     def gemm_wgrad_attn_l(config,data,stream):
         grad_output, input, weight_main_grad = data
-        wgrad_bwd(config,grad_output,input,weight_main_grad,is_matmul=True,stream=stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        wgrad_bwd(config,grad_output,input,weight_main_grad,is_matmul=False,stream=stream,enable_fp8_quantization=enable_fp8)
         return None
     @staticmethod
     def gemm_wgrad_mlp_c(config,data,stream):
         input, grad_output, weight_main_grad = data
-        wgrad_bwd(config,grad_output,input,weight_main_grad,is_matmul=True,stream=stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        wgrad_bwd(config,grad_output,input,weight_main_grad,is_matmul=False,stream=stream,enable_fp8_quantization=enable_fp8)
         return None
     @staticmethod
     def gemm_wgrad_mlp_l(config,data,stream):
         grad_output, input, weight_main_grad = data
-        wgrad_bwd(config,grad_output,input,weight_main_grad,is_matmul=True,stream=stream)
+        enable_fp8 = DCFunc._get_fp8_args()
+        wgrad_bwd(config,grad_output,input,weight_main_grad,is_matmul=False,stream=stream,enable_fp8_quantization=enable_fp8)
         return None
     @staticmethod
     def swiglu_bwd(config,data,stream):
@@ -348,40 +392,38 @@ class DCFunc:
         return swiglu_dgrad
     @staticmethod
     def attn_bwd(config,data,stream):
-        grad_output,q_padded,k_padded,v_padded,out_padded,softmax_lse,cu_seqlens_q,cu_seqlens_kv,rng_state = data
-        new_tensor_shape = grad_output.size()[:-1] + (
-            config.num_attention_heads//config.tensor_model_parallel_size,
-            (config.hidden_size//config.num_attention_heads))
-        #[bs,h//tp] ->[bs,nh//tp,hn]
-        grad_output = grad_output.view(*new_tensor_shape).contiguous()
-        dq,dk,dv,*_= pymha_varlen_bwd(grad_output
-                                    ,q_padded
-                                    ,k_padded
-                                    ,v_padded
-                                    ,out_padded
-                                    ,softmax_lse
-                                    ,cu_seqlens_q
-                                    ,cu_seqlens_kv
-                                    ,config.seq_length
-                                    ,config.seq_length
-                                    ,0.1
-                                    ,0.125
-                                    ,True
-                                    ,rng_state
-                                    ,False
-                                    ,0
-                                    ,False
-                                    ,stream.cuda_stream)
-        
-        dq = dq[..., : grad_output.shape[-1]]
-        dk = dk[..., : grad_output.shape[-1]]
-        dv = dv[..., : grad_output.shape[-1]]
-        dgrad_output = torch.empty(dq.size(0),dq.size(1),dq.size(2) + dk.size(2) + dv.size(2), dtype=torch.float16,device=torch.cuda.current_device())
+        grad_output, attn_ctx = data
+        # attn_ctx[1] is the (non-detached) attn_output from te_attn.
+        # Its shape is [total_tokens, num_q_heads//tp, head_dim] (THD format).
+        # The incoming grad_output matches the shape of the detached view returned by attn(),
+        # which is [bs, seq, num_q_heads//tp * head_dim] or [total_tokens, num_q_heads//tp * head_dim].
+        # Reshape grad to exactly match attn_ctx[1].shape so autograd.backward gets the right tensor.
+        grad_output_reshaped = grad_output.reshape(attn_ctx[1].shape).contiguous()
         with torch.cuda.stream(stream):
-            #[bs,hn//tp,3hn]
-            torch.cat((dq, dk, dv), dim=2, out=dgrad_output)
-        #[bs,3h//tp]
-        dgrad_output = dgrad_output.view(dgrad_output.shape[0],-1)
+            with torch.enable_grad():
+                torch.autograd.backward(
+                    attn_ctx[1],
+                    grad_tensors=grad_output_reshaped,
+                    inputs=attn_ctx[0] if attn_ctx[0] else None
+                )
+        dq, dk, dv = [each.grad for each in attn_ctx[0]]
+        if getattr(config, 'group_query_attention', False):
+            dgrad_output = torch.empty(
+                dq.size(0), dq.size(1) + dk.size(1) + dv.size(1), dq.size(2),
+                dtype=torch.float16, device=torch.cuda.current_device()
+            )
+            with torch.cuda.stream(stream):
+                torch.cat((dq, dk, dv), dim=1, out=dgrad_output)
+        else:
+            dgrad_output = torch.empty(
+                dq.size(0), dq.size(1), dq.size(2) + dk.size(2) + dv.size(2),
+                dtype=torch.float16, device=torch.cuda.current_device()
+            )
+            with torch.cuda.stream(stream):
+                # [total_tokens, nh//tp, 3*hn]
+                torch.cat((dq, dk, dv), dim=2, out=dgrad_output)
+        # [total_tokens, 3h//tp]
+        dgrad_output = dgrad_output.view(dgrad_output.shape[0], -1)
         return dgrad_output
     @staticmethod
     def ln_mlp_bwd(config,data,stream):
@@ -459,14 +501,8 @@ class DCoperation:
             input, mlp_linear_weight = kwargs['output'], weight["linear_mlp_weight"]
             output, activation_dict["linear_mlp_input"] = dcfunc.gemm_mlp_linear(config,(input, mlp_linear_weight),stream)
         if operation == 7:
-            qkv, cu_seqlens_q, cu_seqlens_kv = kwargs['output'],weight["cu_seqlens_q"],weight["cu_seqlens_kv"]
-            output\
-            ,activation_dict["q_padded"]\
-            ,activation_dict["k_padded"]\
-            ,activation_dict["v_padded"]\
-            ,activation_dict["out_padded"]\
-            ,activation_dict["rng_state"]\
-            ,activation_dict["softmax_lse"] = dcfunc.attn(config,(qkv, cu_seqlens_q, cu_seqlens_kv),stream)
+            qkv, cu_seqlens_q, cu_seqlens_kv, te_attn = kwargs['output'], weight["cu_seqlens_q"], weight["cu_seqlens_kv"], weight["te_attn"]
+            output, activation_dict["attn_ctx"] = dcfunc.attn(config, (qkv, cu_seqlens_q, cu_seqlens_kv, te_attn), stream)
         
         if operation == 29:
             input, cu_seqlens_q, cu_seqlens_kv = kwargs['output'],weight["cu_seqlens_q"],weight["cu_seqlens_kv"]
@@ -620,14 +656,9 @@ class DCoperation:
             output, activation_dict["attn_residual_bwd"] = dcfunc.bda_attn_bwd(config,(grad_output, mask),stream)
             activation_dict.pop("attn_mask",None)
         if operation == 24:
-            grad_output,q_padded,k_padded,v_padded,out_padded,softmax_lse,cu_seqlens_q,cu_seqlens_kv,rng_state = kwargs['output'], activation_dict["q_padded"], activation_dict["k_padded"], activation_dict["v_padded"], activation_dict["out_padded"], activation_dict["softmax_lse"], weight["cu_seqlens_q"], weight["cu_seqlens_kv"],activation_dict["rng_state"]
-            output = dcfunc.attn_bwd(config,(grad_output,q_padded,k_padded,v_padded,out_padded,softmax_lse,cu_seqlens_q,cu_seqlens_kv,rng_state),stream)
-            activation_dict.pop("q_padded",None)
-            activation_dict.pop("k_padded",None)  
-            activation_dict.pop("v_padded",None)  
-            activation_dict.pop("out_padded",None)  
-            activation_dict.pop("softmax_lse",None)
-            activation_dict.pop("rng_state",None)
+            grad_output, attn_ctx = kwargs['output'], activation_dict["attn_ctx"]
+            output = dcfunc.attn_bwd(config, (grad_output, attn_ctx), stream)
+            activation_dict.pop("attn_ctx", None)
         if operation == 25:
             output, ln_input, ln_mu, ln_rsigma, ln_weight, ln_bias, residual = kwargs['output'], activation_dict["ln_mlp_input"], activation_dict["mlp_mu"], activation_dict["mlp_rsigma"], weight["ln_mlp_weight"], weight["ln_mlp_bias"], activation_dict["mlp_residual_bwd"]
             ln_weight_main_grad, ln_bias_main_grad = ln_weight.main_grad, ln_bias.main_grad
@@ -1371,8 +1402,17 @@ class DSTB(torch.nn.Module):
         self.stream1 = stream1
         self.stream2 = stream2
         self.ln_attn_weight_first = Parameter(torch.empty(config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
-        self.column_attn_weight_first = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
-        self.linear_attn_weight_first = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
+        if not config.group_query_attention:
+            self.column_attn_weight_first = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
+        else:
+            total_head_num = config.num_attention_heads + 2 * config.num_query_groups
+            combined_iter_size = total_head_num * config.head_dim
+            self.column_attn_weight_first = Parameter(torch.empty(int(combined_iter_size/config.tensor_model_parallel_size),config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
+        if not config.group_query_attention:
+            self.linear_attn_weight_first = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
+        else:
+            query_iter_size = config.num_attention_heads * config.head_dim
+            self.linear_attn_weight_first = Parameter(torch.empty(config.hidden_size,int(query_iter_size/config.tensor_model_parallel_size),dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
         self.ln_attn_bias_first = Parameter(torch.empty(config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
         self.ln_mlp_weight_first = Parameter(torch.empty(config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
         self.column_mlp_weight_first = Parameter(torch.empty(int((2*config.ffn_hidden_size)/config.tensor_model_parallel_size),config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
@@ -1380,8 +1420,17 @@ class DSTB(torch.nn.Module):
         self.ln_mlp_bias_first = Parameter(torch.empty(config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
         #second layer means last mb fwd weight which uses for bwd
         self.ln_attn_weight_second = Parameter(torch.empty(config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
-        self.column_attn_weight_second = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
-        self.linear_attn_weight_second = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
+        if not config.group_query_attention:
+            self.column_attn_weight_second = Parameter(torch.empty(int((config.hidden_size*3)/config.tensor_model_parallel_size),config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
+        else:
+            total_head_num = config.num_attention_heads + 2 * config.num_query_groups
+            combined_iter_size = total_head_num * config.head_dim
+            self.column_attn_weight_second = Parameter(torch.empty(int(combined_iter_size/config.tensor_model_parallel_size),config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
+        if not config.group_query_attention:
+            self.linear_attn_weight_second = Parameter(torch.empty(config.hidden_size,int(config.hidden_size/config.tensor_model_parallel_size),dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
+        else:
+            query_iter_size = config.num_attention_heads * config.head_dim
+            self.linear_attn_weight_second = Parameter(torch.empty(config.hidden_size,int(query_iter_size/config.tensor_model_parallel_size),dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
         self.ln_attn_bias_second = Parameter(torch.empty(config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
         self.ln_mlp_weight_second = Parameter(torch.empty(config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
         self.column_mlp_weight_second = Parameter(torch.empty(int((2*config.ffn_hidden_size)/config.tensor_model_parallel_size),config.hidden_size,dtype=torch.float16,device=f"cuda:{torch.cuda.current_device()}"))
@@ -1431,6 +1480,30 @@ class DSTB(torch.nn.Module):
         self.weight_first["ln_mlp_bias"] = self.ln_mlp_bias_first
         self.weight_first["cu_seqlens_q"] = torch.arange(0,int((args.micro_batch_size+1)*config.seq_length),step=config.seq_length, device=f"cuda:{torch.cuda.current_device()}", dtype=torch.int32)
         self.weight_first["cu_seqlens_kv"] = torch.arange(0,int((args.micro_batch_size+1)*config.seq_length),step=config.seq_length, device=f"cuda:{torch.cuda.current_device()}", dtype=torch.int32)
+        # Create TEDotProductAttention instance (no learnable params, shared between fwd/bwd)
+        # attention_dropout=0.0: FA3 does not support dropout, force to 0 to enable FA3 backend
+        # TODO [jqruan] Check Memory Usage, Check the semantics of FA3
+        #
+        # Head-dim alignment (consistent with Megatron):
+        #   Megatron's config.kv_channels defaults to hidden_size // num_attention_heads.
+        #   For non-standard models (e.g. Qwen2) where head_dim != hidden_size // num_attention_heads
+        #   (e.g. hidden_size=5120, num_heads=64 → kv_channels=80, but head_dim=128),
+        #   we must update config.kv_channels to the actual per-head dimension BEFORE
+        #   constructing TEDotProductAttention so TE's internal assertion passes.
+        #
+        #   config.head_dim is a Megatron TransformerConfig field (default None).
+        #   It is set to a non-None integer only when --head-dim is explicitly passed.
+        #   We MUST check for None explicitly (getattr fallback won't help because the
+        #   attribute always exists as a dataclass field, just its value may be None).
+        if config.head_dim is not None and config.kv_channels != config.head_dim:
+            config.kv_channels = config.head_dim
+        self.te_attn = TEDotProductAttention(
+            config=config,
+            layer_number=1,
+            attn_mask_type=AttnMaskType.causal,
+            attention_type='self',
+            attention_dropout=0.0,  #* set attention dropout, if sets 0 enable FA3
+        )
         self.weight_second={}
         self.weight_second["ln_attn_weight"] = self.ln_attn_weight_second
         self.weight_second["column_attn_weight"] = self.column_attn_weight_second
@@ -1442,6 +1515,8 @@ class DSTB(torch.nn.Module):
         self.weight_second["ln_mlp_bias"] = self.ln_mlp_bias_second
         self.weight_second["cu_seqlens_q"] = torch.arange(0,int((args.micro_batch_size+1)*config.seq_length),step=config.seq_length, device=f"cuda:{torch.cuda.current_device()}", dtype=torch.int32)
         self.weight_second["cu_seqlens_kv"] = torch.arange(0,int((args.micro_batch_size+1)*config.seq_length),step=config.seq_length, device=f"cuda:{torch.cuda.current_device()}", dtype=torch.int32)
+        self.weight_first["te_attn"] = self.te_attn
+        self.weight_second["te_attn"] = self.te_attn
         config.micro_batch_size = args.micro_batch_size
         # config.seq_length = args.seq_length
         self.dcblocks,self.fwd_only_dcblocks,self.bwd_only_dcblocks = init_DCBlocks(args.schedule_config,stream1,stream2)

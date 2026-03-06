@@ -33,7 +33,8 @@ def check_megatron_available(megapath):
 def _add_dhellam_args(parser):
     group = parser.add_argument_group(title='dhellam')
     group.add_argument('--dhellam', action='store_true', help='enable forward and backward overlap')
-    group.add_argument('--schedule-config',type=str, default=None, help='schedule configuration files')  
+    group.add_argument('--schedule-config',type=str, default=None, help='schedule configuration files')
+    group.add_argument('--enable-fp8-gemm', action='store_true', help='enable FP8 GEMM quantization for dhellam operators')
 
     return parser
 
