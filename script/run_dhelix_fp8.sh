@@ -40,9 +40,10 @@ _GROUP_QUERY_ATTENTION=true
 _NUM_QUERY_GROUPS=8
 _HEAD_DIM=128
 
-_GLOBAL_BATCH_SIZE=16
+_GLOBAL_BATCH_SIZE=100
 _MICRO_BATCH_SIZE=4
-_TRAIN_ITERS=6
+_TRAIN_ITERS=10
+                   
 
 _NODE_RANK=0
 
@@ -160,6 +161,8 @@ TRAINING_ARGS=(
     --fp16
     --use-distributed-optimizer
     --attention-backend flash
+    --attention-dropout 0.0   
+    --kv-channels 128
 )
 
 MODEL_PARALLEL_ARGS=(
@@ -203,7 +206,6 @@ echo "Timestamp: ${_TIMESTAMP}" | tee -a $_LOG_FILE
 echo "Log directory: ${_LOG_BASE_DIR}" | tee -a $_LOG_FILE
 echo "=========================================" | tee -a $_LOG_FILE
 
-# 直接运行（不使用 nsys）
 torchrun ${DISTRIBUTED_ARGS[@]} $_CODE \
     ${GPT_MODEL_ARGS[@]} \
     ${TRAINING_ARGS[@]} \

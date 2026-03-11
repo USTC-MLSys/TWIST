@@ -1294,7 +1294,7 @@ def exec(config,dcoperation,fwd_weight,bwd_weight,input,grad_output,dcblocks:Lis
                     for nop in next_op:
                         nop.set_output(output)
         # if handle_status:
-        torch.cuda.synchronize()
+        # torch.cuda.synchronize()
 
         if 'gemm_wgrad_mlp_c_n' in GLOBAL_VARIABLES.keys() and len(new_activation_dict)==0:
             inputs, func = GLOBAL_VARIABLES.pop('gemm_wgrad_mlp_c_n',None)
