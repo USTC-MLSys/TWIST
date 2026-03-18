@@ -11,7 +11,7 @@ echo "所有输出文件将保存到: ${_LOG_BASE_DIR}"
 cd ../script/
 _GPUS_PER_NODE=8
 _MASTER_ADDR=localhost
-_MASTER_PORT=12344
+_MASTER_PORT=12345
 _NNODES=1
 _NCCL_SOCKET_IFNAME=bond0
 
@@ -161,8 +161,9 @@ TRAINING_ARGS=(
     --fp16
     --use-distributed-optimizer
     --attention-backend flash
-    --attention-dropout 0.0   
+    --attention-dropout 0.0
     --kv-channels 128
+    --tp-comm-overlap
 )
 
 MODEL_PARALLEL_ARGS=(
